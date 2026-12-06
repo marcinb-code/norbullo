@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://norbullo.com/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/music</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/music"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/music"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/music"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/norbullo</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/norbullo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/norbullo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/norbullo"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/press</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/press"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/press"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/press"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/run</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/run"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/run"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/run"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/wehikul_czasu</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/wehikul_czasu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/a_time_machine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/wehikul_czasu"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/a_time_machine</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/a_time_machine"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/wehikul_czasu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/wehikul_czasu"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/music</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/music"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/music"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/music"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/norbullo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/norbullo"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/norbullo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/norbullo"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/press</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/press"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/press"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/press"/>
+  </url>
+  <url>
+    <loc>https://norbullo.com/en/run</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/run"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/run"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/run"/>
+  </url>
+</urlset>
