@@ -137,7 +137,6 @@
   </article>
 </div>
 
-
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -282,9 +281,7 @@
 })();
 </script>
 <script>
-/* norbullo.com — natywne przyciski Apple Pay / Google Pay przez PayPal.
-   Wymaga wdrożonego Workera z endpointami /api/paypal/status,
-   /api/paypal/create-order i /api/paypal/capture-order. */
+
 (function () {
   "use strict";
 
@@ -378,7 +375,7 @@
     return el;
   }
 
-  /* ---------- Apple Pay ---------- */
+  
   function setupApple(p, paypal) {
     var el = container(p, "applepay");
     if (!el || el.childNodes.length) return;
@@ -463,7 +460,7 @@
     });
   }
 
-  /* ---------- Google Pay ---------- */
+  
   function setupGoogle(p, paypal) {
     if (!window.google || !window.google.payments || !window.google.payments.api) return;
     var el = container(p, "googlepay");
@@ -527,7 +524,7 @@
     }).catch(function (e) { diag("google config ERR: " + errText(e)); });
   }
 
-  /* ---------- start ---------- */
+  
   function waitPaypal(tries) {
     if (!window.paypal || !window.paypal.Buttons || !window.paypal.Applepay || !window.paypal.Googlepay) {
       if (tries < 100) return setTimeout(function () { waitPaypal(tries + 1); }, 150);

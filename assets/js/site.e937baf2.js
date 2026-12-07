@@ -1,12 +1,11 @@
-/* norbullo.com — minimalny JS: menu mobilne, nagłówek po przewinięciu,
-   formularz (fetch do Workera), przyciski „udostępnij". Bez bibliotek. */
+
 (function () {
   "use strict";
 
   var head = document.querySelector(".site-head");
   var toggle = document.querySelector(".nav-toggle");
 
-  /* --- menu mobilne --- */
+  
   if (head && toggle) {
     toggle.addEventListener("click", function () {
       var open = head.classList.toggle("is-open");
@@ -27,7 +26,7 @@
     });
   }
 
-  /* --- nagłówek pełny po przewinięciu --- */
+  
   if (head) {
     var solid = function () {
       var on = window.scrollY > 60;
@@ -37,7 +36,7 @@
     window.addEventListener("scroll", solid, { passive: true });
   }
 
-  /* --- formularz kontaktowy --- */
+  
   var form = document.querySelector(".contact__form");
   if (form) {
     var status = form.querySelector(".contact__status");
@@ -53,7 +52,7 @@
 
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      if (data.website) { // honeypot
+      if (data.website) {
         status.textContent = ok;
         status.classList.add("is-ok");
         form.removeAttribute("aria-busy");
@@ -82,7 +81,7 @@
     });
   }
 
-  /* --- udostępnianie --- */
+  
   document.querySelectorAll("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var kind = btn.getAttribute("data-share");
@@ -112,7 +111,7 @@
     });
   });
 
-  /* --- odtwarzacz podglądu utworu (sklep) --- */
+  
   var fmtTime = function (sec) {
     if (!isFinite(sec) || sec < 0) return "0:00";
     sec = Math.round(sec);
@@ -182,7 +181,7 @@
     paint();
   });
 
-  /* --- rozwijana lista utworów --- */
+  
   Array.prototype.forEach.call(document.querySelectorAll(".tp-list-toggle"), function (t) {
     var id = t.getAttribute("aria-controls");
     var list = id ? document.getElementById(id) : null;

@@ -1,7 +1,5 @@
-/* norbullo.com — samodzielny arkusz stylów (bez Mobirise)
-   Paleta i typografia odtworzone z oryginału: Inter, neon #08ff2a, tło #232323. */
 
-/* ---------- fonty ---------- */
+
 @font-face {
   font-family: Inter;
   font-style: normal;
@@ -67,7 +65,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- tokeny ---------- */
 :root {
   --ink: #232323;
   --ink-soft: #4a4a4a;
@@ -83,7 +80,6 @@
   --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
@@ -114,7 +110,6 @@ button, input, textarea { font: inherit; color: inherit; }
 
 :focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
 
-/* ---------- przyciski ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -138,7 +133,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .btn--ghost:hover { background: var(--ink); color: var(--paper); }
 .btn--sm { padding: .4rem 1.1rem; font-size: .8rem; }
 
-/* ---------- nagłówek / nawigacja ---------- */
 .site-head {
   position: absolute;
   inset: 0 0 auto;
@@ -205,7 +199,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .nav-toggle__bars { display: grid; gap: 4px; width: 22px; }
 .nav-toggle__bars i { display: block; height: 2px; background: currentColor; }
 
-/* nagłówek po przewinięciu (JS dodaje .is-solid) — ciemne szkło matowe */
 .site-head.is-solid {
   position: fixed;
   background: rgba(35, 35, 35, 0.72);
@@ -223,7 +216,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .site-head.is-solid .nav__actions .btn--ghost:hover { background: var(--paper); color: var(--ink); }
 .site-head.is-solid .nav__lang { color: var(--neon); }
 
-/* ---------- hero ---------- */
 .hero {
   position: relative;
   display: grid;
@@ -264,10 +256,9 @@ button, input, textarea { font: inherit; color: inherit; }
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-/* hero pełnoekranowy na stronie głównej ma mocniejszy overlay */
+
 .hero--home::before { background: linear-gradient(180deg, rgba(0, 0, 0, .34) 0%, rgba(0, 0, 0, .06) 40%, rgba(0, 0, 0, .55) 100%); }
 
-/* ---------- podpis pod zdjęciem ---------- */
 .photo-credit {
   padding: 1.1rem 0 0;
   text-align: center;
@@ -275,7 +266,6 @@ button, input, textarea { font: inherit; color: inherit; }
   color: #7d7d7d;
 }
 
-/* ---------- sekcja promo (header3) ---------- */
 .band {
   position: relative;
   padding: 105px 0 90px;
@@ -302,7 +292,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .band__copy .btn { margin-top: .2rem; }
 
-/* ---------- listy numerowane (features19) ---------- */
 .steps, .values { padding: 96px 0 0; }
 .values { padding-top: 72px; padding-bottom: 96px; }
 .steps h2, .values h2 {
@@ -353,7 +342,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .steps__list a { color: #0a7d1b; text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- /run: technika + walory w dwóch kolumnach (desktop) ---------- */
 .run-cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -379,7 +367,6 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 30px;
 }
 
-/* ---------- artykuły (features4) ---------- */
 .articles { padding: 96px 0; background: #bbbbbb; }
 .articles h2 {
   margin: 0 0 2rem;
@@ -401,7 +388,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .article-card:hover .article-card__more { color: #065c12; }
 .article-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-/* ---------- bio / treść ---------- */
 .bio { padding: 80px 0 26px; }
 .bio__inner { max-width: 780px; }
 .bio h2, .article h2 {
@@ -415,7 +401,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .bio a, .article a { color: #0a7d1b; }
 
-/* ---------- artykuł ---------- */
 .article { padding: 80px 0 96px; }
 .article__inner { max-width: 760px; }
 .article h2 {
@@ -425,7 +410,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .article p:first-of-type { font-size: 1.15rem; color: var(--ink); }
 
-/* ---------- FAQ / akordeon ---------- */
 .faq { padding: 15px 0 105px; }
 .faq h2 { margin: 0 0 1.4rem; font: 400 1.15rem/1.4 var(--font); color: var(--ink-soft); }
 .faq details {
@@ -454,14 +438,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .faq li { font: 400 .96rem/1.6 var(--font); color: var(--ink-soft); }
 .faq li::before { content: "— "; color: #9a9a9a; }
 
-/* ---------- studio / logo ---------- */
 .studio { padding: 80px 0 96px; }
 .studio__inner { max-width: 420px; margin: 0 auto; text-align: center; }
 .studio__inner img { margin: 0 auto 1.1rem; width: 280px; }
 .studio__title { font: 500 1.15rem/1.3 var(--font); }
 .studio__sub { margin-top: .35rem; font: 400 .9rem/1.4 var(--font); color: #6d6d6d; }
 
-/* ---------- sekcja wideo (YouTube) ---------- */
 .video { padding: 80px 0 96px; background: var(--muted); }
 .video__title {
   margin: 0 0 1.5rem;
@@ -479,7 +461,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .studio__title { font: 500 1.15rem/1.3 var(--font); }
 .studio__sub { margin-top: .35rem; font: 400 .9rem/1.4 var(--font); color: #6d6d6d; }
 
-/* ---------- intro dwukolumnowe (music) ---------- */
 .split { padding: 75px 0 45px; }
 .split__inner {
   display: grid;
@@ -491,7 +472,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .split p { margin: 0 0 1.1rem; font: 400 .98rem/1.7 var(--font); color: #333; }
 .split .btn { margin-top: .6rem; }
 
-/* ---------- share ---------- */
 .share { padding: 0 0 96px; }
 .share h2 { margin: 0 0 1rem; font: 400 1.15rem/1.4 var(--font); }
 .share__row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -506,7 +486,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .share__row a:hover, .share__row button:hover { border-color: var(--ink); }
 
-/* ---------- formularz ---------- */
 .contact {
   position: relative;
   padding: 75px 0 90px;
@@ -544,7 +523,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .contact__status.is-err { color: #ffe2e2; }
 .contact__form[aria-busy="true"] .contact__submit { opacity: .65; pointer-events: none; }
 
-/* ---------- stopka ---------- */
 .site-foot {
   padding: 15px 0;
   background: var(--dark);
@@ -568,12 +546,10 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .site-foot__legal a { color: var(--neon); text-decoration: none; }
 
-/* ---------- 404 ---------- */
 .notfound { padding: 18vh 0 16vh; text-align: center; }
 .notfound h1 { font: 400 clamp(2.2rem, 6vw, 3.4rem)/1.1 var(--font); margin-bottom: 1rem; }
 .notfound p { margin-bottom: 1.8rem; color: var(--ink-soft); }
 
-/* ---------- responsywność ---------- */
 @media (max-width: 991px) {
   .site-head__inner {
     min-height: 62px;
@@ -668,9 +644,6 @@ button, input, textarea { font: inherit; color: inherit; }
   * { transition: none !important; animation: none !important; }
 }
 
-/* ==================================================================
-   SKLEP (strona /sklep i /en/shop) — dopasowane do motywu strony
-   ================================================================== */
 .page-sklep .site-head,
 .page-sklep-success .site-head,
 .page-sklep-cancel .site-head {
@@ -812,7 +785,6 @@ button, input, textarea { font: inherit; color: inherit; }
   line-height: 1.4;
 }
 
-/* ---------- strony success / cancel ---------- */
 .page-sklep-success, .page-sklep-cancel { background: var(--paper); }
 .page-sklep-success .shop-status,
 .page-sklep-cancel .shop-status {
@@ -876,8 +848,6 @@ button, input, textarea { font: inherit; color: inherit; }
   .page-sklep-cancel .shop-status { margin: 44px 18px 56px; padding: 32px 20px; }
 }
 
-
-/* ---------- odtwarzacz podglądu utworu (sklep) ---------- */
 .page-sklep .track-player {
   display: flex;
   align-items: center;
@@ -997,7 +967,6 @@ button, input, textarea { font: inherit; color: inherit; }
   .page-sklep .tp-time { display: none; }
 }
 
-/* Apple Pay / Google Pay — dodatkowe przyciski w sklepie */
 .page-sklep .wallet-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .page-sklep .wallet-buttons > div { min-width: 0; }
 .page-sklep .wallet-buttons apple-pay-button { width: 100% !important; height: 44px !important; display: block; }
@@ -1009,12 +978,10 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .page-sklep .wallet-buttons:empty { display: none; }
 
-/* Adres e-mail kupującego — wyrównany w obu kartach nad przyciskami */
 .page-sklep .product-card .product-body { display: flex; flex-direction: column; }
 .page-sklep .product-card .checkout-email { margin-top: auto; }
 .page-sklep .product-card .checkout-email + .paypal-container { margin-top: 0; }
 
-/* Adres e-mail kupującego (bramka przed płatnością) */
 .page-sklep .checkout-email { max-width: 460px; margin-top: 14px; display: grid; gap: 6px; }
 .page-sklep .checkout-email label { font-size: .8rem; font-weight: 600; }
 .page-sklep .checkout-email__input {
@@ -1027,11 +994,9 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-sklep .shop-grid.is-locked .paypal-container,
 .page-sklep .shop-grid.is-locked .wallet-buttons { opacity: .45; pointer-events: none; }
 
-/* Streaming chroniony hasłem */
 .page-streaming .stream-wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 16px 24px; display: grid; gap: 14px; }
 @media (max-width: 520px) { .page-streaming .stream-wrap { padding: 0 12px 20px; } }
 
-/* Stopka na samym dole strony streamingowej */
 body.page-streaming { display: flex; flex-direction: column; min-height: 100vh; }
 body.page-streaming main { flex: 1 0 auto; padding-bottom: 32px; }
 body.page-streaming .site-foot { margin-top: auto; }
@@ -1057,7 +1022,6 @@ body.page-streaming .site-foot { margin-top: auto; }
 .page-streaming .stream-note { font-size: .8rem; color: #fff; }
 .page-streaming .stream-note a { color: var(--neon); }
 
-/* Tło strony streamingu — las zamiast białego tła */
 body.page-streaming {
   background-color: #1d2a20;
   background-image: linear-gradient(rgba(12, 24, 16, .62), rgba(12, 24, 16, .62)), url("/assets/images/tama66-forest-5038025.jpg");
@@ -1073,7 +1037,6 @@ body.page-streaming .stream-gate { background: rgba(255,255,255,.92); color: var
 body.page-streaming .stream-note a { color: var(--neon); }
 @media (max-width: 700px) { body.page-streaming { background-attachment: scroll; } }
 
-/* Streaming — poprawki widoczności i okładka */
 .page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
 .page-streaming .stream-cover { max-width: 260px; width: 100%; height: auto; border-radius: var(--radius); justify-self: center; }
 .page-streaming .deck {
