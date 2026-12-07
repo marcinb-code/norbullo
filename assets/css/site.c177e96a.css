@@ -998,7 +998,11 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 /* Apple Pay / Google Pay — dodatkowe przyciski w sklepie */
-.page-sklep .wallet-buttons { display: grid; gap: 8px; margin-top: 8px; }
+.page-sklep .wallet-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.page-sklep .wallet-buttons > div { min-width: 0; }
+.page-sklep .wallet-buttons apple-pay-button { width: 100% !important; height: 44px !important; display: block; }
+.page-sklep .wallet-buttons [data-wallet="googlepay"] { min-height: 44px; }
+.page-sklep .wallet-buttons [data-wallet="googlepay"] > * { width: 100% !important; }
 .page-sklep .wallet-buttons:empty { display: none; }
 
 /* Adres e-mail kupującego (bramka przed płatnością) */
@@ -1030,3 +1034,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-streaming .stream-tracks button span { display: inline-block; width: 28px; opacity: .6; }
 .page-streaming .stream-tracks button small { float: right; opacity: .7; }
 .page-streaming .stream-note { font-size: .8rem; color: var(--ink-soft); }
+
+/* Streaming — poprawki widoczności i okładka */
+.page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
+.page-streaming .stream-cover { max-width: 260px; width: 100%; height: auto; border-radius: var(--radius); justify-self: center; }
+.page-streaming .stream-controls { display: flex; gap: 8px; }
+.page-streaming .stream-controls button {
+  min-width: 44px; height: 40px; padding: 0 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font: 700 1rem/1 var(--font);
+}
+.page-streaming .stream-controls button.is-on { background: var(--ink); color: var(--neon); border-color: var(--ink); }

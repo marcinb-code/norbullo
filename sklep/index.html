@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.20cf4d54.css">
+<link rel="stylesheet" href="/assets/css/site.c177e96a.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -42,7 +42,7 @@
       <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <nav class="nav" id="menu" aria-label="Menu">
-      <ul class="nav__list"><li><a href="/">start</a></li><li><a href="/run">jak biegać</a></li><li><a href="/music">jak słuchać</a></li><li><a href="/press">czytaj</a></li><li><a href="/norbullo">o&nbsp;autorze</a></li><li><a href="/sklep/" aria-current="page">sklep</a></li></ul>
+      <ul class="nav__list"><li><a href="/">start</a></li><li><a href="/run">jak biegać</a></li><li><a href="/music">jak słuchać</a></li><li><a href="/press">czytaj</a></li><li><a href="/norbullo">o&nbsp;autorze</a></li></ul>
       <div class="nav__actions">
         <a class="btn btn--ghost btn--sm" href="/sklep/">SKLEP</a>
         <a class="nav__lang" href="/en/shop" hreflang="en" title="Wersja angielska">_EN</a>
@@ -56,11 +56,6 @@
   <div class="shop-hero__inner">
     <h1 id="shop-title">Sklep</h1>
     <p>Muzyka do biegania i&nbsp;treningi naturalne w&nbsp;Warszawie. Płatność szybko i&nbsp;bezpiecznie przez PayPal.</p>
-  </div>
-  <div class="checkout-email">
-    <label for="buyer-email">Adres e-mail do wysyłki produktu</label>
-    <input id="buyer-email" class="checkout-email__input" type="email" name="email" autocomplete="email" placeholder="twoj@email.pl" required>
-    <p class="checkout-email__hint" id="email-hint">Podaj adres e-mail przed płatnością — na niego wyślemy dostęp do produktu.</p>
   </div>
 </section>
 
@@ -104,6 +99,11 @@
         <li>Streaming + wersja cyfrowa do pobrania</li>
       </ul>
       <div class="product-price">30,00 <small>zł</small></div>
+  <div class="checkout-email">
+        <label for="buyer-email">Adres e-mail do wysyłki produktu</label>
+        <input id="buyer-email" class="checkout-email__input" type="email" name="email" autocomplete="email" placeholder="twoj@email.pl" required>
+        <p class="checkout-email__hint" id="email-hint">Podaj adres e-mail przed płatnością — na niego wyślemy dostęp do produktu.</p>
+      </div>
       <div class="paypal-container" id="paypal-runwithbass">
         <div class="paypal-loading"><span class="spinner" aria-hidden="true"></span>Ładowanie płatności…</div>
       </div>
@@ -360,7 +360,7 @@
     if (!el) {
       el = document.createElement("div");
       el.setAttribute("data-wallet", kind);
-      el.style.marginTop = "8px";
+      el.style.marginTop = "0";
       wrap.appendChild(el);
     }
     return el;

@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.20cf4d54.css">
+<link rel="stylesheet" href="/assets/css/site.c177e96a.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -42,7 +42,7 @@
       <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <nav class="nav" id="menu" aria-label="Menu">
-      <ul class="nav__list"><li><a href="/">start</a></li><li><a href="/run">jak biegać</a></li><li><a href="/music">jak słuchać</a></li><li><a href="/press">czytaj</a></li><li><a href="/norbullo">o&nbsp;autorze</a></li><li><a href="/sklep/" aria-current="page">sklep</a></li></ul>
+      <ul class="nav__list"><li><a href="/">start</a></li><li><a href="/run">jak biegać</a></li><li><a href="/music">jak słuchać</a></li><li><a href="/press">czytaj</a></li><li><a href="/norbullo">o&nbsp;autorze</a></li></ul>
       <div class="nav__actions">
         <a class="btn btn--ghost btn--sm" href="/sklep/">SKLEP</a>
         <a class="nav__lang" href="/en/streaming" hreflang="en" title="Wersja angielska">_EN</a>
@@ -53,6 +53,7 @@
 
 <main id="tresc">
 <section class="stream-wrap" aria-labelledby="stream-title">
+  <img class="stream-cover" src="/assets/images/album-promo.png" alt="Okładka RUNwithBASS" width="600" height="600">
   <h1 id="stream-title">Streaming RUNwithBASS</h1>
   <p>Wpisz hasło dostępu, aby odtworzyć pełne utwory. Hasło znajdziesz w&nbsp;mailu potwierdzającym zakup.</p>
 
@@ -67,6 +68,10 @@
 
   <div class="stream-player" id="stream-player" hidden>
     <audio id="stream-audio" controls preload="none"></audio>
+    <div class="stream-controls">
+      <button type="button" id="stream-loop-all" aria-pressed="false" title="Odtwarzaj wszystkie w kółko" aria-label="Odtwarzaj wszystkie w kółko">↻</button>
+      <button type="button" id="stream-loop-one" aria-pressed="false" title="Powtórz jeden utwór" aria-label="Powtórz jeden utwór">1↻</button>
+    </div>
     <ol class="stream-tracks">
       <li><button type="button" data-src="/assets/audio/full/01-first-light.m4a"><span>01</span> FIRST LIGHT (160) <small>11:04</small></button></li>
       <li><button type="button" data-src="/assets/audio/full/02-awakening.m4a"><span>02</span> AWAKENING (160) <small>11:47</small></button></li>
@@ -106,6 +111,7 @@
 
   Array.prototype.forEach.call(document.querySelectorAll(".stream-tracks button"), function (b) {
     b.addEventListener("click", function () {
+      if (player.hidden) return;
       audio.src = b.getAttribute("data-src");
       Array.prototype.forEach.call(document.querySelectorAll(".stream-tracks button"), function (x) { x.classList.remove("is-current"); });
       b.classList.add("is-current");
@@ -115,6 +121,27 @@
   });
 
   try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; } } catch (e) {}
+
+  var loopAll = false;
+  var loopOne = false;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".stream-tracks button"));
+  var btnAll = document.getElementById("stream-loop-all");
+  var btnOne = document.getElementById("stream-loop-one");
+  function paintLoop() {
+    if (btnAll) { btnAll.setAttribute("aria-pressed", loopAll ? "true" : "false"); btnAll.classList.toggle("is-on", loopAll); }
+    if (btnOne) { btnOne.setAttribute("aria-pressed", loopOne ? "true" : "false"); btnOne.classList.toggle("is-on", loopOne); }
+    audio.loop = loopOne;
+  }
+  if (btnAll) btnAll.addEventListener("click", function () { loopAll = !loopAll; if (loopAll) loopOne = false; paintLoop(); });
+  if (btnOne) btnOne.addEventListener("click", function () { loopOne = !loopOne; if (loopOne) loopAll = false; paintLoop(); });
+  audio.addEventListener("ended", function () {
+    if (!loopAll || loopOne || !buttons.length) return;
+    var i = buttons.findIndex(function (b) { return b.classList.contains("is-current"); });
+    var next = buttons[(i + 1) % buttons.length];
+    if (next) next.click();
+  });
+  paintLoop();
+
 })();
 </script>
 
