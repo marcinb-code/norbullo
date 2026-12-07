@@ -206,6 +206,15 @@
   try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
   paintLoop();
   paint();
+
+  /* Otwieraj wszystkie linki w nowych kartach — muzyka gra dalej. */
+  document.documentElement.setAttribute("data-norbullo-wall-links", "1");
+  Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+    var href = a.getAttribute("href") || "";
+    if (/^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
 })();
 </script>
 
