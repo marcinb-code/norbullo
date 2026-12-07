@@ -1222,3 +1222,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
   font: 600 .85rem/44px var(--font); text-align: center; cursor: pointer;
 }
 .page-sklep .wallet-face:hover { background: #000; }
+
+.page-sklep .wallet-face { display: flex !important; align-items: center; justify-content: center; gap: 8px; }
+.page-sklep .wallet-face svg { width: 18px; height: 18px; flex: 0 0 auto; }
