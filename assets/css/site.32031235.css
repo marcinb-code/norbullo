@@ -1028,7 +1028,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-sklep .shop-grid.is-locked .wallet-buttons { opacity: .45; pointer-events: none; }
 
 /* Streaming chroniony hasłem */
-.page-streaming .stream-wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+.page-streaming .stream-wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 16px 24px; display: grid; gap: 14px; }
+@media (max-width: 520px) { .page-streaming .stream-wrap { padding: 0 12px 20px; } }
+
+/* Stopka na samym dole strony streamingowej */
+body.page-streaming { display: flex; flex-direction: column; min-height: 100vh; }
+body.page-streaming main { flex: 1 0 auto; padding-bottom: 32px; }
+body.page-streaming .site-foot { margin-top: auto; }
 .page-streaming .stream-gate { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--muted); display: grid; gap: 8px; }
 .page-streaming .stream-gate label { font-size: .8rem; font-weight: 600; }
 .page-streaming .stream-gate__row { display: flex; gap: 8px; }
