@@ -1003,7 +1003,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-sklep .wallet-buttons apple-pay-button { width: 100% !important; height: 44px !important; display: block; }
 .page-sklep .wallet-buttons [data-wallet="googlepay"] { min-height: 44px; }
 .page-sklep .wallet-buttons [data-wallet="googlepay"] > * { width: 100% !important; }
+.page-sklep .wallet-buttons [data-wallet="googlepay"] > div {
+  height: 44px !important; min-height: 44px !important; display: flex !important;
+  align-items: center !important; justify-content: center !important;
+}
 .page-sklep .wallet-buttons:empty { display: none; }
+
+/* Adres e-mail kupującego — wyrównany w obu kartach nad przyciskami */
+.page-sklep .product-card .product-body { display: flex; flex-direction: column; }
+.page-sklep .product-card .checkout-email { margin-top: auto; }
+.page-sklep .product-card .checkout-email + .paypal-container { margin-top: 0; }
 
 /* Adres e-mail kupującego (bramka przed płatnością) */
 .page-sklep .checkout-email { max-width: 460px; margin-top: 14px; display: grid; gap: 6px; }
