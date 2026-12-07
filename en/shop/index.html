@@ -211,18 +211,12 @@
     var googleBtn = "n/a";
     try { googleBtn = window.paypal.Buttons({ fundingSource: "googlepay" }).isEligible(); } catch (e) { googleBtn = "err"; }
     box.textContent =
-      "host: " + location.host + "
-" +
-      "ApplePaySession: " + appleSession + "
-" +
-      "canMakePayments: " + canPay + "
-" +
-      "apple button isEligible: " + appleBtn + "
-" +
-      "google button isEligible: " + googleBtn + "
-" +
-      "google JS: " + !!(window.google && window.google.payments && window.google.payments.api) + "
-" +
+      "host: " + location.host + "\n" +
+      "ApplePaySession: " + appleSession + "\n" +
+      "canMakePayments: " + canPay + "\n" +
+      "apple button isEligible: " + appleBtn + "\n" +
+      "google button isEligible: " + googleBtn + "\n" +
+      "google JS: " + !!(window.google && window.google.payments && window.google.payments.api) + "\n" +
       "tries: " + walletTries;
   }
   function waitForWallets() {
