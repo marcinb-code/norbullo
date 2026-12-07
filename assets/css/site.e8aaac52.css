@@ -1047,9 +1047,29 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Streaming — poprawki widoczności i okładka */
 .page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
 .page-streaming .stream-cover { max-width: 260px; width: 100%; height: auto; border-radius: var(--radius); justify-self: center; }
-.page-streaming .stream-controls { display: flex; gap: 8px; }
-.page-streaming .stream-controls button {
-  min-width: 44px; height: 40px; padding: 0 12px; cursor: pointer;
-  border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font: 700 1rem/1 var(--font);
+.page-streaming .deck {
+  padding: 14px; border: 2px solid #8a7760; border-radius: 6px;
+  background: linear-gradient(#efe4ce, #ddcfb3);
+  box-shadow: inset 0 0 0 2px #f7edd9, 0 4px 14px rgba(0,0,0,.12);
+  display: grid; gap: 10px;
 }
-.page-streaming .stream-controls button.is-on { background: var(--ink); color: var(--neon); border-color: var(--ink); }
+.page-streaming .deck__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.page-streaming .deck__row--small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page-streaming .deck__label { font: 600 .66rem/1 var(--font); letter-spacing: .09em; text-transform: uppercase; color: #6a5a46; text-align: center; margin-bottom: 4px; }
+.page-streaming .deck button {
+  width: 100%; min-height: 56px; padding: 0 6px; cursor: pointer;
+  font: 700 1.5rem/1 var(--font); color: #2b241c;
+  background: linear-gradient(#faf3e2, #d6c7a9);
+  border: 1px solid #9c8769; border-radius: 4px;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.10), 0 2px 0 rgba(0,0,0,.16);
+}
+.page-streaming .deck button:hover { filter: brightness(1.04); }
+.page-streaming .deck button:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(0,0,0,.14); }
+.page-streaming .deck button.is-on { background: linear-gradient(#8fd18f, #4c9b4c); color: #fff; border-color: #3f7a3f; }
+.page-streaming .deck__time { margin: 0; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; color: #3a3125; }
+.page-streaming .deck__bar { height: 7px; border-radius: 4px; background: #9c8769; cursor: pointer; overflow: hidden; }
+.page-streaming .deck__fill { display: block; height: 100%; width: 0; background: #2b241c; border-radius: 4px; }
+@media (max-width: 520px) {
+  .page-streaming .deck__row--small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page-streaming .deck button { min-height: 50px; font-size: 1.3rem; }
+}
