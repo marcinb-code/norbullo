@@ -1159,3 +1159,11 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
   .page-streaming .knobs--eq .knob .knob__dial { width: 58px; height: 58px; }
   .page-streaming .knobs--eq .knob .knob__mark { height: 16px; top: 5px; }
 }
+
+.page-streaming .deck button.eq-toggle { top: 10px !important; transform: none !important; }
+.page-streaming .knobs--eq .knob .knob__dial { width: 64px !important; height: 64px !important; }
+.page-streaming .knobs--eq .knob .knob__mark { height: 18px !important; top: 6px !important; width: 3px !important; margin-left: -1.5px !important; }
+@media (max-width: 520px) {
+  .page-streaming .knobs--eq .knob .knob__dial { width: 58px !important; height: 58px !important; }
+  .page-streaming .knobs--eq .knob .knob__mark { height: 16px !important; top: 5px !important; }
+}
