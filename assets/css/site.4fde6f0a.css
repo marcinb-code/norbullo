@@ -1015,7 +1015,8 @@ body.page-streaming .site-foot { margin-top: auto; }
 }
 .page-streaming .stream-tracks button:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .55); }
 .page-streaming .stream-tracks button.is-current {
-  background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .8); font-weight: 600;
+  background: rgba(255, 255, 255, .22); border-color: var(--neon) !important; font-weight: 600;
+  box-shadow: 0 0 0 1px var(--neon);
 }
 .page-streaming .stream-tracks button span { display: inline-block; width: 28px; opacity: .7; }
 .page-streaming .stream-tracks button small { float: right; opacity: .8; }
