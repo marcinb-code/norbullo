@@ -1152,3 +1152,10 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .page-streaming .knobs--eq { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 520px) { .page-streaming .knobs--eq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .page-streaming .knobs--eq .knob[data-knob="vol"] .knob__dial { width: 66px; height: 66px; }
+
+.page-streaming .knobs--eq .knob .knob__dial { width: 64px; height: 64px; }
+.page-streaming .knobs--eq .knob .knob__mark { height: 18px; top: 6px; width: 3px; margin-left: -1.5px; }
+@media (max-width: 520px) {
+  .page-streaming .knobs--eq .knob .knob__dial { width: 58px; height: 58px; }
+  .page-streaming .knobs--eq .knob .knob__mark { height: 16px; top: 5px; }
+}
