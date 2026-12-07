@@ -125,6 +125,11 @@
         <li>For beginners and intermediate runners</li>
       </ul>
       <div class="product-price">200.00 <small>PLN / month</small></div>
+      <div class="checkout-email">
+        <label for="buyer-email-2">Email address for product delivery</label>
+        <input id="buyer-email-2" class="checkout-email__input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <p class="checkout-email__hint" id="email-hint-2">Enter your email before paying — we will send the product access to this address.</p>
+      </div>
       <div class="paypal-container" id="paypal-biegaj">
         <div class="paypal-loading"><span class="spinner" aria-hidden="true"></span>Loading payment…</div>
       </div>
@@ -150,34 +155,41 @@
   var lang = "en";
   window.__norbulloShop = { products: products, lang: lang, apiBase: "https://norbullo-form.marcinbasis.workers.dev", buyerEmail: buyerEmail, validEmail: validEmail, syncEmailGate: syncEmailGate };
   var tries = 0;
-  var emailInput = document.getElementById("buyer-email");
-  var emailHint = document.getElementById("email-hint");
+  var emailInputs = Array.prototype.slice.call(document.querySelectorAll(".checkout-email__input"));
+  var emailHints = Array.prototype.slice.call(document.querySelectorAll(".checkout-email__hint"));
   var shopGrid = document.querySelector(".shop-grid");
   function buyerEmail() {
-    if (!emailInput) return sessionStorage.getItem("norbullo_email") || "";
-    return emailInput.value.trim();
+    for (var i = 0; i < emailInputs.length; i++) {
+      var v = emailInputs[i].value.trim();
+      if (v) return v;
+    }
+    return sessionStorage.getItem("norbullo_email") || "";
   }
   function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
-  function syncEmailGate() {
-    var v = buyerEmail();
+  function syncEmailGate(source) {
+    var v = source ? source.value.trim() : buyerEmail();
     var ok = validEmail(v);
-    if (emailHint) {
-      emailHint.classList.toggle("is-error", !!v && !ok);
-      emailHint.textContent = ok
+    emailInputs.forEach(function (inp) {
+      if (inp.value.trim() !== v) inp.value = v;
+      inp.setAttribute("aria-invalid", (!!v && !ok) ? "true" : "false");
+    });
+    emailHints.forEach(function (hint) {
+      hint.classList.toggle("is-error", !!v && !ok);
+      hint.textContent = ok
         ? (lang === "pl" ? "Adres e-mail jest poprawny." : "Email address is valid.")
         : (lang === "pl"
             ? "Podaj adres e-mail przed płatnością — na niego wyślemy dostęp do produktu."
             : "Enter your email before paying — we will send the product access to this address.");
-    }
+    });
     if (shopGrid) shopGrid.classList.toggle("is-locked", !ok);
     if (ok) { try { sessionStorage.setItem("norbullo_email", v); } catch (e) {} }
     return ok;
   }
-  if (emailInput) {
-    emailInput.addEventListener("input", syncEmailGate);
-    emailInput.addEventListener("blur", syncEmailGate);
-    syncEmailGate();
-  }
+  emailInputs.forEach(function (inp) {
+    inp.addEventListener("input", function () { syncEmailGate(inp); });
+    inp.addEventListener("blur", function () { syncEmailGate(inp); });
+  });
+  if (emailInputs.length) syncEmailGate();
   function showError(msg) {
     document.querySelectorAll(".paypal-container").forEach(function (c) {
       c.innerHTML = '<p class="paypal-error">' + msg + '</p>';
