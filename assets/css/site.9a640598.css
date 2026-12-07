@@ -1184,3 +1184,10 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .page-streaming .deck { padding-bottom: 58px !important; }
 .page-streaming .deck button.eq-toggle { bottom: 12px !important; }
+
+.page-sklep .wallet-buttons { align-items: stretch; }
+.page-sklep .wallet-buttons > div { height: 48px !important; }
+.page-sklep .wallet-buttons [data-wallet] > * {
+  height: 48px !important; min-height: 48px !important; max-height: 48px !important;
+  box-sizing: border-box; overflow: hidden;
+}
