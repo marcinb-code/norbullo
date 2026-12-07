@@ -996,3 +996,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (max-width: 420px) {
   .page-sklep .tp-time { display: none; }
 }
+
+/* Apple Pay / Google Pay — dodatkowe przyciski w sklepie */
+.page-sklep .wallet-buttons { display: grid; gap: 8px; margin-top: 8px; }
+.page-sklep .wallet-buttons:empty { display: none; }

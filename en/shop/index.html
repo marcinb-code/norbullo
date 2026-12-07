@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.662beae8.css">
+<link rel="stylesheet" href="/assets/css/site.b2d28820.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -149,6 +149,47 @@
       c.innerHTML = '<p class="paypal-error">' + msg + '</p>';
     });
   }
+  function renderWallets() {
+    var sources = [];
+    if (window.paypal && window.paypal.FUNDING && window.paypal.FUNDING.APPLEPAY) {
+      sources.push({ key: "APPLEPAY", src: window.paypal.FUNDING.APPLEPAY });
+    }
+    sources.push({ key: "GOOGLEPAY", src: "googlepay" });
+    products.forEach(function (p) {
+      var host = document.querySelector(p.container);
+      if (!host || !host.parentNode) return;
+      var old = host.parentNode.querySelector(".wallet-buttons-" + p.id);
+      if (old) return;
+      var wrap = document.createElement("div");
+      wrap.className = "wallet-buttons wallet-buttons-" + p.id;
+      host.parentNode.insertBefore(wrap, host.nextSibling);
+      sources.forEach(function (s) {
+        var probe;
+        try { probe = window.paypal.Buttons({ fundingSource: s.src }); } catch (e) { return; }
+        if (!probe.isEligible || !probe.isEligible()) return;
+        try {
+          window.paypal.Buttons({
+            fundingSource: s.src,
+            style: { layout: "vertical", color: "blue", shape: "rect", label: "pay", height: 44 },
+            createOrder: function (d, a) {
+              return a.order.create({ purchase_units: [{ amount: { value: p.price, currency_code: "PLN" }, description: p.name }] });
+            },
+            onApprove: function (d, a) {
+              return a.order.capture().then(function (details) {
+                var url = new URL(p.successUrl, window.location.origin);
+                url.searchParams.set("orderID", d.orderID);
+                url.searchParams.set("payerID", (details.payer && details.payer.payer_id) || "");
+                url.searchParams.set("method", s.key);
+                window.location.href = url.toString();
+              });
+            },
+            onCancel: function () { window.location.href = p.cancelUrl; },
+            onError: function (e) { console.error("Wallet " + s.key + ":", e); }
+          }).render(wrap);
+        } catch (e) { console.error("Wallet init " + s.key, e); }
+      });
+    });
+  }
   function render() {
     if (!window.paypal || !window.paypal.Buttons) {
       tries++;
@@ -180,6 +221,7 @@
         }).render(p.container);
       } catch (e) { console.error(e); showError(lang === "pl" ? "Błąd inicjalizacji PayPal." : "PayPal init error."); }
     });
+    renderWallets();
     if (!any) setTimeout(render, 150);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
