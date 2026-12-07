@@ -146,7 +146,7 @@
 
 <script src="https://www.paypal.com/sdk/js?client-id=AVyfPgbKJF30fYYkEh3VhiMLh8OXwE4anoIQvjTHZOApqHZDo5IF2Haa80wwe8DZgdfEgqUzx3ALrwgr&currency=PLN&components=buttons"></script>
 <script>
-  const products = [{"id":"runwithbass","name":"RUNwithBASS – Muzyka do biegania","price":"30.00","container":"#paypal-runwithbass","successUrl":"/sklep/success/?product=runwithbass&payment=paypal","cancelUrl":"/sklep/cancel/"},{"id":"biegaj","name":"Biegaj naturalnie w Warszawie – 5x w tygodniu","price":"200.00","container":"#paypal-biegaj","successUrl":"/sklep/success/?product=biegaj&payment=paypal","cancelUrl":"/sklep/cancel/"}];
+  const products = [{"id":"runwithbass","name":"RUNwithBASS – Muzyka do biegania","price":"30.00","container":"#paypal-runwithbass","successUrl":"/sklep_success/?product=runwithbass&payment=paypal","cancelUrl":"/sklep_cancel/"},{"id":"biegaj","name":"Biegaj naturalnie w Warszawie – 5x w tygodniu","price":"200.00","container":"#paypal-biegaj","successUrl":"/sklep_success/?product=biegaj&payment=paypal","cancelUrl":"/sklep_cancel/"}];
   products.forEach(p => {
     const el = document.querySelector(p.container);
     if (!el || !window.paypal) return;

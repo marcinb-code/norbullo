@@ -108,7 +108,7 @@
 
 <script src="https://www.paypal.com/sdk/js?client-id=AVyfPgbKJF30fYYkEh3VhiMLh8OXwE4anoIQvjTHZOApqHZDo5IF2Haa80wwe8DZgdfEgqUzx3ALrwgr&currency=PLN&components=buttons"></script>
 <script>
-  const products = [{"id":"runwithbass","name":"RUNwithBASS – Running Music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop/success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop/cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – 5x/week","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop/success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop/cancel/"}];
+  const products = [{"id":"runwithbass","name":"RUNwithBASS – Running Music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop_success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop_cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – 5x/week","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop_success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop_cancel/"}];
   products.forEach(p => {
     const el = document.querySelector(p.container);
     if (!el || !window.paypal) return;
@@ -189,7 +189,7 @@
 
 <script src="https://www.paypal.com/sdk/js?client-id=AVyfPgbKJF30fYYkEh3VhiMLh8OXwE4anoIQvjTHZOApqHZDo5IF2Haa80wwe8DZgdfEgqUzx3ALrwgr&currency=PLN&components=buttons"></script>
 <script>
-  const products = [{"id":"runwithbass","name":"RUNwithBASS – Running Music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop/success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop/cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – 5x/week","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop/success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop/cancel/"}];
+  const products = [{"id":"runwithbass","name":"RUNwithBASS – Running Music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop_success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop_cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – 5x/week","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop_success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop_cancel/"}];
   products.forEach(p => {
     const el = document.querySelector(p.container);
     if (!el || !window.paypal) return;
