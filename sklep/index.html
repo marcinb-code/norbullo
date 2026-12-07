@@ -263,8 +263,14 @@
     var out = e.name || "Error";
     if (e.message) out += ": " + e.message;
     try {
-      var d = e.details || e.response || e.data;
-      if (d) out += " | " + JSON.stringify(d).slice(0, 400);
+      var props = {};
+      Object.getOwnPropertyNames(e).forEach(function (k) {
+        if (k !== "stack" && k !== "message" && k !== "name") {
+          try { props[k] = e[k]; } catch (x) {}
+        }
+      });
+      var dump = JSON.stringify(props);
+      if (dump && dump !== "{}") out += " | props=" + dump.slice(0, 700);
     } catch (x) {}
     return out;
   }
@@ -345,10 +351,9 @@
         diag("apple not eligible at click");
         return;
       }
-      var orderID;
-      createOrder(p, "applepay").then(function (id) {
-        orderID = id;
-        var request = {
+      var request;
+      Promise.resolve().then(function () {
+        request = {
           countryCode: conf.countryCode || "PL",
           currencyCode: "PLN",
           merchantCapabilities: conf.merchantCapabilities || ["supports3DS"],
@@ -378,11 +383,17 @@
           diag("apple session error: " + JSON.stringify(e));
         };
         session.onpaymentauthorized = function (event) {
-          diag("apple payment authorized; confirming order " + orderID);
-          paypal.Applepay().confirmOrder({
-            orderId: orderID,
-            token: event.payment.token,
-            billingContact: event.payment.billingContact
+          var orderID;
+          diag("apple payment authorized");
+          createOrder(p, "applepay").then(function (id) {
+            orderID = id;
+            diag("apple confirming order " + orderID);
+            return paypal.Applepay().confirmOrder({
+              orderId: orderID,
+              token: event.payment.token,
+              billingContact: event.payment.billingContact,
+              shippingContact: event.payment.shippingContact
+            });
           }).then(function (r) {
             diag("apple confirm ok");
             return captureOrder(orderID);
@@ -396,7 +407,7 @@
         };
         session.oncancel = function () { diag("apple cancelled"); };
         session.begin();
-      }).catch(function (e) { diag("apple create order ERR: " + errText(e)); });
+      }).catch(function (e) { diag("apple session setup ERR: " + errText(e)); });
     });
   }
 
