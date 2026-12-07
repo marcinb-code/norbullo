@@ -143,7 +143,7 @@
 (function () {
   var products = [{"id":"runwithbass","name":"RUNwithBASS – running music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop_success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop_cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – subscription","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop_success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop_cancel/"}];
   var lang = "en";
-  window.__norbulloShop = { products: products, lang: lang, apiBase: "https://form.norbullo.com" };
+  window.__norbulloShop = { products: products, lang: lang, apiBase: "https://norbullo-form.marcinbasis.workers.dev" };
   var tries = 0;
   function showError(msg) {
     document.querySelectorAll(".paypal-container").forEach(function (c) {

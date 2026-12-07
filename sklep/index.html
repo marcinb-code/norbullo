@@ -143,7 +143,7 @@
 (function () {
   var products = [{"id":"runwithbass","name":"RUNwithBASS – muzyka do biegania","price":"30.00","container":"#paypal-runwithbass","successUrl":"/sklep_success/?product=runwithbass&payment=paypal","cancelUrl":"/sklep_cancel/"},{"id":"biegaj","name":"Biegaj naturalnie w Warszawie – abonament","price":"200.00","container":"#paypal-biegaj","successUrl":"/sklep_success/?product=biegaj&payment=paypal","cancelUrl":"/sklep_cancel/"}];
   var lang = "pl";
-  window.__norbulloShop = { products: products, lang: lang, apiBase: "https://form.norbullo.com" };
+  window.__norbulloShop = { products: products, lang: lang, apiBase: "https://norbullo-form.marcinbasis.workers.dev" };
   var tries = 0;
   function showError(msg) {
     document.querySelectorAll(".paypal-container").forEach(function (c) {
