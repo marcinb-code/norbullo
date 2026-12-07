@@ -33,16 +33,19 @@
   <url>
     <loc>https://norbullo.com/sklep</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep"/>
   </url>
   <url>
     <loc>https://norbullo.com/sklep_cancel</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep_cancel"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop_cancel"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep_cancel"/>
   </url>
   <url>
     <loc>https://norbullo.com/sklep_success</loc>
     <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep_success"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop_success"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep_success"/>
   </url>
   <url>
@@ -90,16 +93,19 @@
   <url>
     <loc>https://norbullo.com/en/shop</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/en/shop"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep"/>
   </url>
   <url>
     <loc>https://norbullo.com/en/shop_cancel</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop_cancel"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/en/shop_cancel"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep_cancel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep_cancel"/>
   </url>
   <url>
     <loc>https://norbullo.com/en/shop_success</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop_success"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/en/shop_success"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep_success"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep_success"/>
   </url>
 </urlset>

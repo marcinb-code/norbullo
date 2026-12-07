@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Płatność anulowana – Norbullo</title>
-<meta name="description" content="Płatność nie została zrealizowana. Możesz spróbować ponownie.">
+<meta name="description" content="Płatność nie została zrealizowana. Możesz spróbować ponownie w dowolnym momencie.">
 <link rel="canonical" href="https://norbullo.com/sklep_cancel">
 <link rel="alternate" hreflang="pl" href="https://norbullo.com/sklep_cancel">
+<link rel="alternate" hreflang="en" href="https://norbullo.com/en/shop_cancel">
 <link rel="alternate" hreflang="x-default" href="https://norbullo.com/sklep_cancel">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="norbullo">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Płatność anulowana – Norbullo">
-<meta property="og:description" content="Płatność nie została zrealizowana. Możesz spróbować ponownie.">
+<meta property="og:description" content="Płatność nie została zrealizowana. Możesz spróbować ponownie w dowolnym momencie.">
 <meta property="og:url" content="https://norbullo.com/sklep_cancel">
 <meta property="og:image" content="https://norbullo.com/assets/images/album-promo.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.ddf060f9.css">
+<link rel="stylesheet" href="/assets/css/site.798a6500.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -43,111 +44,41 @@
     <nav class="nav" id="menu" aria-label="Menu">
       <ul class="nav__list"><li><a href="/">start</a></li><li><a href="/run">jak biegać</a></li><li><a href="/music">jak słuchać</a></li><li><a href="/press">czytaj</a></li><li><a href="/norbullo">o&nbsp;autorze</a></li><li><a href="/sklep/" aria-current="page">sklep</a></li></ul>
       <div class="nav__actions">
-        <a class="btn btn--ghost btn--sm" href="https://sklep.norbullo.com">SKLEP</a>
-        <a class="nav__lang" href="/en/" hreflang="en" title="Wersja angielska">_EN</a>
+        <a class="btn btn--ghost btn--sm" href="/sklep/">SKLEP</a>
+        <a class="nav__lang" href="/en/shop_cancel" hreflang="en" title="Wersja angielska">_EN</a>
       </div>
     </nav>
   </div>
 </header>
 
 <main id="tresc">
-<article class="cancel-card">
-  <div class="cancel-icon" aria-hidden="true">
+<div class="shop-status">
+  <div class="shop-status__icon" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
   </div>
   <h1>Płatność anulowana</h1>
   <p class="lead">Nie dokonano opłaty. Możesz spróbować ponownie w&nbsp;dowolnym momencie.</p>
-  
-  <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-    <a href="/sklep/" class="btn">Spróbuj ponownie</a>
-    <a href="/" class="btn btn-outline">Strona główna</a>
-  </div>
-  
-  <div class="note">
-    <p>Jeśli wystąpił błąd techniczny lub masz pytania, napisz do nas: <a href="mailto:mbasis@me.com" style="color: var(--color-primary);">mbasis@me.com</a></p>
-  </div>
-</article>
-<section class="band band--promo" aria-labelledby="promo-title">
-  <div class="wrap band__inner">
-    <figure class="band__media">
-      <img src="/assets/images/album-promo.png" alt="Okładka płyty RUNwithBASS" width="1014" height="661" loading="lazy">
-    </figure>
-    <div class="band__copy">
-      <h2 class="band__title" id="promo-title">RUNwithBASS<br>muzyka do biegania (streaming + wersja cyfrowa)</h2>
-      <a class="btn btn--outline" href="https://sklep.norbullo.com">SKLEP</a>
-    </div>
-  </div>
-</section>
 
-<section class="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <h2 class="contact__title" id="contact-title">NAPISZ DO MNIE</h2>
-    <form class="contact__form" action="https://form.norbullo.com/api/contact" method="post" data-endpoint="https://form.norbullo.com/api/contact" novalidate>
-      <div class="contact__row">
-        <label class="field">
-          <span class="field__label">Imię</span>
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
-        <label class="field">
-          <span class="field__label">Email</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-      </div>
-      <label class="field">
-        <span class="field__label">Wiadomość</span>
-        <textarea name="message" rows="6" required></textarea>
-      </label>
-      <!-- pułapka na boty -->
-      <div class="field field--hp" aria-hidden="true">
-        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      </div>
-      <p class="contact__status" role="status" aria-live="polite" data-ok="Dziękuję za przesłanie wiadomości" data-err="Błąd. Spróbuj jeszcze raz" data-sending="Wysyłam…"></p>
-      <button class="btn btn--neon contact__submit" type="submit">WYŚLIJ</button>
-    </form>
+  <div class="shop-status__actions">
+    <a class="btn btn--neon" href="/sklep/">Spróbuj ponownie</a>
+    <a class="btn btn--ghost" href="/">Strona główna</a>
   </div>
-</section>
+
+  <div class="note">
+    <p>Błąd techniczny lub pytania? Napisz: <a href="mailto:mbasis@me.com">mbasis@me.com</a></p>
+  </div>
+</div>
+
 
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <p class="site-foot__links"><a href="/">start</a><span aria-hidden="true"> ––– </span><a href="/run">jak biegać</a><span aria-hidden="true"> ––– </span><a href="/music">jak słuchać</a><span aria-hidden="true"> ––– </span><a href="/press">czytaj</a><span aria-hidden="true"> ––– </span><a href="/norbullo">o&nbsp;autorze</a><span aria-hidden="true"> ––– </span><a href="/sklep/">sklep</a><span aria-hidden="true"> ––– </span><a href="https://sklep.norbullo.com">sklep</a><span aria-hidden="true"> ––– </span><a href="/en/" hreflang="en">en</a></p>
+    <p class="site-foot__links"><a href="/">start</a><span aria-hidden="true"> ––– </span><a href="/run">jak biegać</a><span aria-hidden="true"> ––– </span><a href="/music">jak słuchać</a><span aria-hidden="true"> ––– </span><a href="/press">czytaj</a><span aria-hidden="true"> ––– </span><a href="/norbullo">o&nbsp;autorze</a><span aria-hidden="true"> ––– </span><a href="/sklep/">sklep</a><span aria-hidden="true"> ––– </span><a href="/sklep/">sklep</a><span aria-hidden="true"> ––– </span><a href="/en/" hreflang="en">en</a></p>
     <p class="site-foot__legal">© 2021 Copywrite by norbullo. Wszelkie prawa zastrzeżone | <a href="https://www.facebook.com/studiograficzneweb/" target="_blank" rel="noopener">web: studiograficzneweb</a></p>
   </div>
 </footer>
 
-<script src="https://www.paypal.com/sdk/js?client-id=AVyfPgbKJF30fYYkEh3VhiMLh8OXwE4anoIQvjTHZOApqHZDo5IF2Haa80wwe8DZgdfEgqUzx3ALrwgr&currency=PLN&components=buttons"></script>
-<script>
-  const products = [{"id":"runwithbass","name":"RUNwithBASS – Muzyka do biegania","price":"30.00","container":"#paypal-runwithbass","successUrl":"/sklep_success/?product=runwithbass&payment=paypal","cancelUrl":"/sklep_cancel/"},{"id":"biegaj","name":"Biegaj naturalnie w Warszawie – 5x w tygodniu","price":"200.00","container":"#paypal-biegaj","successUrl":"/sklep_success/?product=biegaj&payment=paypal","cancelUrl":"/sklep_cancel/"}];
-  products.forEach(p => {
-    const el = document.querySelector(p.container);
-    if (!el || !window.paypal) return;
-    el.innerHTML = "";
-    paypal.Buttons({
-      style: { layout: "vertical", color: "blue", shape: "rect", label: "paypal", height: 44 },
-      createOrder: (data, actions) => actions.order.create({
-        purchase_units: [{ amount: { value: p.price, currency_code: "PLN" }, description: p.name }]
-      }),
-      onApprove: (data, actions) => actions.order.capture().then(details => {
-        const url = new URL(p.successUrl, window.location.origin);
-        url.searchParams.set("orderID", data.orderID);
-        url.searchParams.set("payerID", details.payer?.payer_id || "");
-        window.location.href = url.toString();
-      }),
-      onCancel: () => { window.location.href = p.cancelUrl; },
-      onError: (err) => {
-        console.error("PayPal error:", err);
-        el.innerHTML = "<p style="color:#dc2626;font-size:0.875rem;">" + (lang === "pl" ? "Wystąpił błąd ładowania płatności. Odśwież stronę lub spróbuj później." : "Failed to load payment. Refresh or try again later.") + "</p>";
-      }
-    }).render(p.container);
-  });
-  setTimeout(() => {
-    if (!window.paypal) {
-      document.querySelectorAll(".paypal-loading").forEach(el => {
-        el.innerHTML = "<p style="color:#dc2626;font-size:0.875rem;">" + (lang === "pl" ? "Nie udało się załadować systemu płatności. Sprawdź połączenie lub spróbuj później." : "Failed to load payment system. Check connection or try later.") + "</p>";
-      });
-    }
-  }, 10000);
-</script>
+
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
