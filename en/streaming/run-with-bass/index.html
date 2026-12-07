@@ -229,7 +229,17 @@
         el._value = Math.max(min, Math.min(max, startVal + d));
         paintKnob(el); if (el.getAttribute("data-knob") === "vol") applyVolume(); else { ensureAudio(); applyAudio(); }
       };
-      el._endHandler = function () { clearPointer(); };
+      el._endHandler = function () {
+        clearPointer();
+        if (moved) return;
+        var kind = el.getAttribute("data-knob");
+        var step = kind === "vol" ? 5 : (max - min) / 24;
+        var next = el._value + step;
+        if (next > max) next = kind === "vol" ? min : max;
+        el._value = Math.max(min, Math.min(max, next));
+        paintKnob(el);
+        if (kind === "vol") applyVolume(); else { ensureAudio(); applyAudio(); }
+      };
       el.addEventListener("pointermove", el._moveHandler);
       el.addEventListener("pointerup", el._endHandler);
       el.addEventListener("pointercancel", el._endHandler);
