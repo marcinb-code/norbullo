@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.24adb12b.css">
+<link rel="stylesheet" href="/assets/css/site.8588d63a.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -87,12 +87,9 @@
       </div>
       <p class="deck__time" id="stream-time">0:00 / 0:00</p>
       <div class="deck__bar" id="stream-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="deck__fill" id="stream-fill"></span></div>
-      <div class="knobs knobs--main" role="group" aria-label="Audio controls">
-        <button class="eq-toggle" type="button" id="eq-toggle" aria-expanded="false" aria-controls="eq-panel">EQ</button>
-        <div class="knob" data-knob="vol" data-min="0" data-max="100" data-value="80"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">VOL</span><span class="knob__value"></span></div>
-      </div>
       <div class="eq-panel" id="eq-panel" hidden>
         <div class="knobs knobs--eq">
+<div class="knob" data-knob="vol" data-min="0" data-max="100" data-value="80"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">VOL</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="bass" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BASS</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="treble" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">TREBLE</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="balance" data-min="-100" data-max="100" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BALANCE</span><span class="knob__value"></span></div>
@@ -174,8 +171,8 @@
     var el = document.querySelector('.knob[data-knob="vol"]');
     var v = el && el._value !== undefined ? el._value : 80;
     var level = Math.max(0, Math.min(1, v / 100));
-    if (gainNode) { audio.volume = 1; gainNode.gain.value = level; }
-    else audio.volume = level;
+    audio.volume = 1;
+    if (gainNode) gainNode.gain.value = level;
   }
   function applyAudio() {
     if (!audioCtx) return;
@@ -322,7 +319,7 @@
   pass.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
   try { if (localStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
   function resetEqKnobs() {
-    ["bass", "treble", "balance"].forEach(function (kind) {
+    ["vol", "bass", "treble", "balance"].forEach(function (kind) {
       var el = document.querySelector('.knob[data-knob="' + kind + '"]');
       if (!el) return;
       el._value = parseFloat(el.getAttribute("data-value"));
@@ -365,6 +362,7 @@
       if (open) {
         eqPanel.hidden = false;
         requestAnimationFrame(function () { eqPanel.classList.add("is-open"); });
+        ensureAudio(); applyVolume(); applyAudio();
       } else {
         eqPanel.classList.remove("is-open");
         setTimeout(function () { if (!eqPanel.classList.contains("is-open")) eqPanel.hidden = true; }, 260);
