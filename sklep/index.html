@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.d94e246c.css">
+<link rel="stylesheet" href="/assets/css/site.b0d1f372.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -339,9 +339,29 @@
     });
   }
 
+  function payMsg(p, text) {
+    var host = document.querySelector(p.container);
+    if (!host || !host.parentNode) return;
+    var wrap = host.parentNode.querySelector(".wallet-buttons-" + p.id);
+    if (!wrap) return;
+    var el = wrap.querySelector(".wallet-pay-msg");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "wallet-pay-msg";
+      el.setAttribute("role", "alert");
+      wrap.appendChild(el);
+    }
+    el.textContent = text;
+  }
+  function paymentFailedText() {
+    return shop.lang === "en"
+      ? "Payment was not completed. Product access has not been granted."
+      : "Płatność nie została zrealizowana. Dostęp do produktu nie został przyznany.";
+  }
   function captureOrder(orderID) {
     return api("/api/paypal/capture-order", { orderID: orderID }).then(function (d) {
       if (!d || !d.ok) throw new Error("capture_failed: " + JSON.stringify(d));
+      if (d.captureStatus && d.captureStatus !== "COMPLETED") throw new Error("payment_not_completed: " + d.captureStatus);
       diag("capture ok: " + d.status + " / " + d.captureStatus);
       return d;
     });
@@ -384,7 +404,7 @@
     button.setAttribute("type", "buy");
     button.setAttribute("locale", lang === "en" ? "en" : "pl");
     button.style.width = "100%";
-    button.style.height = "48px";
+    button.style.height = "44px";
     el.appendChild(button);
 
     var conf = null;
@@ -451,6 +471,7 @@
             finish(p, orderID, data);
           }).catch(function (e) {
             diag("apple confirm/capture ERR: " + errText(e));
+            payMsg(p, paymentFailedText());
             session.completePayment({ status: ApplePaySession.STATUS_FAILURE });
           });
         };
@@ -491,6 +512,7 @@
               })
               .catch(function (e) {
                 diag("google confirm ERR: " + errText(e));
+                payMsg(p, paymentFailedText());
                 return { transactionState: "ERROR" };
               });
           }

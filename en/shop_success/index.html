@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.d94e246c.css">
+<link rel="stylesheet" href="/assets/css/site.b0d1f372.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -64,7 +64,7 @@
     <dt>Order ID</dt><dd id="detail-order">—</dd>
     <dt>Email</dt><dd id="detail-email">—</dd>
     <dt>Amount</dt><dd id="detail-amount">—</dd>
-    <dt>Status</dt><dd style="color:#0a8f1e;">Paid</dd>
+    <dt>Status</dt><dd id="detail-status" style="color:#0a8f1e;">Paid</dd>
   </dl>
 
   <a class="btn btn--neon" href="/en/">Back to Home</a>
@@ -88,19 +88,31 @@
     document.getElementById('detail-order').textContent = orderID || '—';
     document.getElementById('detail-email').textContent = params.get('email') || sessionStorage.getItem('norbullo_email') || '—';
 
-    var email = params.get('email') || sessionStorage.getItem('norbullo_email') || '';
-    var method = params.get('method') || 'paypal';
-    var notifyKey = 'norbullo_notified_' + orderID;
-    if (orderID && email && !sessionStorage.getItem(notifyKey)) {
-      try {
-        sessionStorage.setItem(notifyKey, '1');
-        fetch("https://norbullo-form.marcinbasis.workers.dev/api/paypal/notify", {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderID: orderID, product: product, email: email, method: method, lang: "en" })
-        }).catch(function () {});
-      } catch (e) {}
+    var statusEl = document.getElementById('detail-status');
+    var noteEl = document.querySelector('.note');
+    function unpaid() {
+      if (statusEl) { statusEl.textContent = "Not paid"; statusEl.style.color = '#b00020'; }
+      if (noteEl) noteEl.hidden = true;
     }
+    if (!orderID) { unpaid(); return; }
+    fetch("https://norbullo-form.marcinbasis.workers.dev/api/paypal/verify-order", {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderID: orderID })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok || !d.paid) { unpaid(); return; }
+      var email = params.get('email') || sessionStorage.getItem('norbullo_email') || '';
+      var method = params.get('method') || 'paypal';
+      var notifyKey = 'norbullo_notified_' + orderID;
+      if (email && !sessionStorage.getItem(notifyKey)) {
+        try {
+          sessionStorage.setItem(notifyKey, '1');
+          fetch("https://norbullo-form.marcinbasis.workers.dev/api/paypal/notify", {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderID: orderID, product: product, email: email, method: method, lang: "en" })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+    }).catch(unpaid);
     document.getElementById('detail-amount').textContent = product === 'biegaj' ? '200.00 PLN' : '30.00 PLN';
   })();
 </script>
