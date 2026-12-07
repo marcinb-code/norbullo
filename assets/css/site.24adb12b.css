@@ -1138,7 +1138,7 @@ body.page-streaming .stream-note a { color: var(--neon); }
 
 .page-streaming .deck button.eq-toggle { top: 10px; bottom: auto; }
 body.page-streaming .eq-note {
-  color: #2b241c !important; padding-right: 44px; font-size: .64rem; line-height: 1.5;
+  color: #2b241c !important; padding-right: 0; width: 100%; text-align: center; font-size: .64rem; line-height: 1.5;
 }
 body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
