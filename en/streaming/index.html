@@ -53,7 +53,7 @@
 
 <main id="tresc">
 <section class="stream-wrap" aria-labelledby="stream-title">
-  <img class="stream-cover" src="/assets/images/album-promo.png" alt="Okładka RUNwithBASS" width="600" height="600">
+  <img class="stream-cover" src="/assets/images/album-promo.png" alt="RUNwithBASS album cover" width="600" height="600">
   <h1 id="stream-title">RUNwithBASS Streaming</h1>
   <p>Enter the access password to play the full tracks. You will find it in your purchase confirmation email.</p>
 
@@ -67,11 +67,28 @@
   </div>
 
   <div class="stream-player" id="stream-player" hidden>
-    <audio id="stream-audio" controls preload="none"></audio>
-    <div class="stream-controls">
-      <button type="button" id="stream-loop-all" aria-pressed="false" title="Odtwarzaj wszystkie w kółko" aria-label="Odtwarzaj wszystkie w kółko">↻</button>
-      <button type="button" id="stream-loop-one" aria-pressed="false" title="Powtórz jeden utwór" aria-label="Powtórz jeden utwór">1↻</button>
+    <audio id="stream-audio" preload="none"></audio>
+
+    <div class="deck" role="group" aria-label="Player controls">
+      <div class="deck__row">
+        <div><div class="deck__label">Pause</div><button type="button" data-act="pause" aria-label="Pause">&#10074;&#10074;</button></div>
+        <div><div class="deck__label">Stop</div><button type="button" data-act="stop" aria-label="Stop">&#9632;</button></div>
+        <div><div class="deck__label">Play</div><button type="button" data-act="play" aria-label="Play">&#9654;</button></div>
+      </div>
+      <div class="deck__row deck__row--small">
+        <div><div class="deck__label">Rev</div><button type="button" data-act="rev" aria-label="Back 10 seconds">&#9666;&#9666;</button></div>
+        <div><div class="deck__label">Fwd</div><button type="button" data-act="fwd" aria-label="Forward 10 seconds">&#9656;&#9656;</button></div>
+        <div><div class="deck__label">Prev</div><button type="button" data-act="prev" aria-label="Previous track">&#9198;</button></div>
+        <div><div class="deck__label">Next</div><button type="button" data-act="next" aria-label="Next track">&#9197;</button></div>
+      </div>
+      <div class="deck__row deck__row--small">
+        <div><div class="deck__label">Loop</div><button type="button" id="stream-loop-all" aria-pressed="false" aria-label="Loop all tracks">&#8635;</button></div>
+        <div><div class="deck__label">1-Repeat</div><button type="button" id="stream-loop-one" aria-pressed="false" aria-label="Repeat one track">1&#8635;</button></div>
+      </div>
+      <p class="deck__time" id="stream-time">0:00 / 0:00</p>
+      <div class="deck__bar" id="stream-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="deck__fill" id="stream-fill"></span></div>
     </div>
+
     <ol class="stream-tracks">
       <li><button type="button" data-src="/assets/audio/full/01-first-light.m4a"><span>01</span> FIRST LIGHT (160) <small>11:04</small></button></li>
       <li><button type="button" data-src="/assets/audio/full/02-awakening.m4a"><span>02</span> AWAKENING (160) <small>11:47</small></button></li>
@@ -95,53 +112,88 @@
   var pass = document.getElementById("stream-pass");
   var btn = document.getElementById("stream-unlock");
   var audio = document.getElementById("stream-audio");
+  var tracks = Array.prototype.slice.call(document.querySelectorAll(".stream-tracks button"));
+  var timeEl = document.getElementById("stream-time");
+  var bar = document.getElementById("stream-bar");
+  var fill = document.getElementById("stream-fill");
+  var current = 0;
+  var loopAll = false;
+  var loopOne = false;
 
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  }
+  function paint() {
+    var dur = audio.duration;
+    var pct = dur && isFinite(dur) ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+    if (fill) fill.style.width = pct + "%";
+    if (bar) bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+    if (timeEl) timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(dur || 0);
+  }
+  function select(i, autoplay) {
+    if (!tracks.length) return;
+    current = (i + tracks.length) % tracks.length;
+    audio.src = tracks[current].getAttribute("data-src");
+    tracks.forEach(function (t, idx) { t.classList.toggle("is-current", idx === current); });
+    if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function play() { if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  function stop() { audio.pause(); audio.currentTime = 0; paint(); }
+  function seek(d) { if (!isFinite(audio.duration)) return; audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + d)); paint(); }
+  function paintLoop() {
+    var a = document.getElementById("stream-loop-all");
+    var o = document.getElementById("stream-loop-one");
+    if (a) { a.setAttribute("aria-pressed", loopAll ? "true" : "false"); a.classList.toggle("is-on", loopAll); }
+    if (o) { o.setAttribute("aria-pressed", loopOne ? "true" : "false"); o.classList.toggle("is-on", loopOne); }
+    audio.loop = loopOne;
+  }
+  function act(a) {
+    if (player.hidden) return;
+    if (a === "play") play();
+    else if (a === "pause") audio.pause();
+    else if (a === "stop") stop();
+    else if (a === "rev") seek(-10);
+    else if (a === "fwd") seek(10);
+    else if (a === "prev") select(current - 1, true);
+    else if (a === "next") select(current + 1, true);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".deck [data-act]"), function (b) {
+    b.addEventListener("click", function () { act(b.getAttribute("data-act")); });
+  });
+  var all = document.getElementById("stream-loop-all");
+  var one = document.getElementById("stream-loop-one");
+  if (all) all.addEventListener("click", function () { loopAll = !loopAll; if (loopAll) loopOne = false; paintLoop(); });
+  if (one) one.addEventListener("click", function () { loopOne = !loopOne; if (loopOne) loopAll = false; paintLoop(); });
+  tracks.forEach(function (t, i) {
+    t.addEventListener("click", function () { if (!player.hidden) select(i, true); });
+  });
+  if (bar) bar.addEventListener("click", function (e) {
+    if (!isFinite(audio.duration)) return;
+    var r = bar.getBoundingClientRect();
+    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
+    paint();
+  });
+  audio.addEventListener("timeupdate", paint);
+  audio.addEventListener("loadedmetadata", paint);
+  audio.addEventListener("ended", function () {
+    if (!loopAll || loopOne) return;
+    select(current + 1, true);
+  });
   function unlock() {
     if (pass.value.trim() === PASSWORD) {
       try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-      gate.hidden = true;
-      player.hidden = false;
-      err.textContent = "";
+      gate.hidden = true; player.hidden = false; err.textContent = "";
     } else {
       err.textContent = "Incorrect password. Check your purchase confirmation email.";
     }
   }
   btn.addEventListener("click", unlock);
   pass.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
-
-  Array.prototype.forEach.call(document.querySelectorAll(".stream-tracks button"), function (b) {
-    b.addEventListener("click", function () {
-      if (player.hidden) return;
-      audio.src = b.getAttribute("data-src");
-      Array.prototype.forEach.call(document.querySelectorAll(".stream-tracks button"), function (x) { x.classList.remove("is-current"); });
-      b.classList.add("is-current");
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () {});
-    });
-  });
-
   try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; } } catch (e) {}
-
-  var loopAll = false;
-  var loopOne = false;
-  var buttons = Array.prototype.slice.call(document.querySelectorAll(".stream-tracks button"));
-  var btnAll = document.getElementById("stream-loop-all");
-  var btnOne = document.getElementById("stream-loop-one");
-  function paintLoop() {
-    if (btnAll) { btnAll.setAttribute("aria-pressed", loopAll ? "true" : "false"); btnAll.classList.toggle("is-on", loopAll); }
-    if (btnOne) { btnOne.setAttribute("aria-pressed", loopOne ? "true" : "false"); btnOne.classList.toggle("is-on", loopOne); }
-    audio.loop = loopOne;
-  }
-  if (btnAll) btnAll.addEventListener("click", function () { loopAll = !loopAll; if (loopAll) loopOne = false; paintLoop(); });
-  if (btnOne) btnOne.addEventListener("click", function () { loopOne = !loopOne; if (loopOne) loopAll = false; paintLoop(); });
-  audio.addEventListener("ended", function () {
-    if (!loopAll || loopOne || !buttons.length) return;
-    var i = buttons.findIndex(function (b) { return b.classList.contains("is-current"); });
-    var next = buttons[(i + 1) % buttons.length];
-    if (next) next.click();
-  });
   paintLoop();
-
+  paint();
 })();
 </script>
 
