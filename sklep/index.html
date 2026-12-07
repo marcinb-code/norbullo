@@ -158,19 +158,22 @@
     products.forEach(function (p) {
       var host = document.querySelector(p.container);
       if (!host || !host.parentNode) return;
-      var old = host.parentNode.querySelector(".wallet-buttons-" + p.id);
-      if (old) return;
-      var wrap = document.createElement("div");
-      wrap.className = "wallet-buttons wallet-buttons-" + p.id;
-      host.parentNode.insertBefore(wrap, host.nextSibling);
+      var wrap = host.parentNode.querySelector(".wallet-buttons-" + p.id);
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.className = "wallet-buttons wallet-buttons-" + p.id;
+        host.parentNode.insertBefore(wrap, host.nextSibling);
+      }
+      wrap._rendered = wrap._rendered || {};
       sources.forEach(function (s) {
+        if (wrap._rendered[s.key]) return;
         var probe;
         try { probe = window.paypal.Buttons({ fundingSource: s.src }); } catch (e) { return; }
         if (!probe.isEligible || !probe.isEligible()) return;
+        wrap._rendered[s.key] = true;
         try {
           window.paypal.Buttons({
             fundingSource: s.src,
-            style: { layout: "vertical", color: "blue", shape: "rect", label: "pay", height: 44 },
             createOrder: function (d, a) {
               return a.order.create({ purchase_units: [{ amount: { value: p.price, currency_code: "PLN" }, description: p.name }] });
             },
@@ -189,6 +192,46 @@
         } catch (e) { console.error("Wallet init " + s.key, e); }
       });
     });
+  }
+  var walletTries = 0;
+  function showWalletDiag() {
+    if (!/(?|&)diag=1/.test(location.search)) return;
+    var box = document.getElementById("wallet-diag");
+    if (!box) {
+      box = document.createElement("pre");
+      box.id = "wallet-diag";
+      box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;padding:8px;background:#fff;color:#111;border:1px solid #000;font:11px/1.35 monospace;white-space:pre-wrap;";
+      document.body.appendChild(box);
+    }
+    var appleSession = typeof window.ApplePaySession !== "undefined";
+    var canPay = false;
+    try { canPay = appleSession && ApplePaySession.canMakePayments(); } catch (e) { canPay = "err"; }
+    var appleBtn = "n/a";
+    try { appleBtn = window.paypal.Buttons({ fundingSource: window.paypal.FUNDING.APPLEPAY }).isEligible(); } catch (e) { appleBtn = "err"; }
+    var googleBtn = "n/a";
+    try { googleBtn = window.paypal.Buttons({ fundingSource: "googlepay" }).isEligible(); } catch (e) { googleBtn = "err"; }
+    box.textContent =
+      "host: " + location.host + "
+" +
+      "ApplePaySession: " + appleSession + "
+" +
+      "canMakePayments: " + canPay + "
+" +
+      "apple button isEligible: " + appleBtn + "
+" +
+      "google button isEligible: " + googleBtn + "
+" +
+      "google JS: " + !!(window.google && window.google.payments && window.google.payments.api) + "
+" +
+      "tries: " + walletTries;
+  }
+  function waitForWallets() {
+    renderWallets();
+    showWalletDiag();
+    var appleSdk = typeof window.ApplePaySession !== "undefined";
+    var googleSdk = !!(window.google && window.google.payments && window.google.payments.api);
+    if (appleSdk && googleSdk) return;
+    if (walletTries++ < 80) setTimeout(waitForWallets, 250);
   }
   function render() {
     if (!window.paypal || !window.paypal.Buttons) {
@@ -221,7 +264,7 @@
         }).render(p.container);
       } catch (e) { console.error(e); showError(lang === "pl" ? "Błąd inicjalizacji PayPal." : "PayPal init error."); }
     });
-    renderWallets();
+    waitForWallets();
     if (!any) setTimeout(render, 150);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
