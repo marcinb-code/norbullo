@@ -1,13 +1,6 @@
-/en.html            /en/                301
-/en/index.html      /en/                301
-/index.html         /                   301
-/run.html           /run                301
-/music.html         /music              301
-/press.html         /press              301
-/norbullo.html      /norbullo           301
-/wehikul_czasu.html /wehikul_czasu      301
-/en/run.html        /en/run             301
-/en/music.html      /en/music           301
-/en/press.html      /en/press           301
-/en/norbullo.html   /en/norbullo        301
-/en/a_time_machine.html /en/a_time_machine 301
+# Stare adresy WooCommerce (sklep.norbullo.com) → nowy sklep
+/produkt/*            /sklep/  301
+/produkt-kategoria/*  /sklep/  301
+/koszyk/*             /sklep/  301
+/moje-konto/*         /sklep/  301
+/zamowienie/*         /sklep/  301
