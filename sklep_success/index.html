@@ -70,7 +70,7 @@
   <a class="btn btn--neon" href="/">Wróć na stronę główną</a>
 
   <div class="note">
-    <p><strong>Co teraz?</strong> Dostęp do produktu otrzymasz na podany adres email w&nbsp;ciągu 15 minut (zazwyczaj szybciej). Sprawdź też folder SPAM.</p>
+    <p><strong>Co teraz?</strong> Dostęp do produktu otrzymasz na podany adres email w&nbsp;ciągu 15 minut (zazwyczaj szybciej). Sprawdź też folder SPAM. Streaming online: <a href="/streaming/">tutaj</a> (hasło w&nbsp;mailu).</p>
     <p>Problemy? Napisz: <a href="mailto:admin@norbullo.com">admin@norbullo.com</a></p>
   </div>
 </div>
@@ -87,6 +87,20 @@
     document.getElementById('detail-product').textContent = names[product] || product || '—';
     document.getElementById('detail-order').textContent = orderID || '—';
     document.getElementById('detail-email').textContent = params.get('email') || sessionStorage.getItem('norbullo_email') || '—';
+
+    var email = params.get('email') || sessionStorage.getItem('norbullo_email') || '';
+    var method = params.get('method') || 'paypal';
+    var notifyKey = 'norbullo_notified_' + orderID;
+    if (orderID && email && !sessionStorage.getItem(notifyKey)) {
+      try {
+        sessionStorage.setItem(notifyKey, '1');
+        fetch("https://norbullo-form.marcinbasis.workers.dev/api/paypal/notify", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderID: orderID, product: product, email: email, method: method, lang: "pl" })
+        }).catch(function () {});
+      } catch (e) {}
+    }
     document.getElementById('detail-amount').textContent = product === 'biegaj' ? '200,00 zł' : '30,00 zł';
   })();
 </script>
