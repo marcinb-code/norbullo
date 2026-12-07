@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.5c7a1198.css">
+<link rel="stylesheet" href="/assets/css/site.7f9eb79d.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -87,11 +87,16 @@
       </div>
       <p class="deck__time" id="stream-time">0:00 / 0:00</p>
       <div class="deck__bar" id="stream-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="deck__fill" id="stream-fill"></span></div>
-      <div class="knobs" role="group" aria-label="Regulacja dźwięku">
+      <div class="knobs knobs--main" role="group" aria-label="Regulacja dźwięku">
         <div class="knob" data-knob="vol" data-min="0" data-max="100" data-value="80"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">VOL</span><span class="knob__value"></span></div>
-        <div class="knob" data-knob="bass" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BASS</span><span class="knob__value"></span></div>
-        <div class="knob" data-knob="treble" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">TREBLE</span><span class="knob__value"></span></div>
-        <div class="knob" data-knob="balance" data-min="-100" data-max="100" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BALANCE</span><span class="knob__value"></span></div>
+        <button class="eq-toggle" type="button" id="eq-toggle" aria-expanded="false" aria-controls="eq-panel">Korektor</button>
+      </div>
+      <div class="eq-panel" id="eq-panel" hidden>
+        <div class="knobs knobs--eq">
+          <div class="knob" data-knob="bass" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BASS</span><span class="knob__value"></span></div>
+          <div class="knob" data-knob="treble" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">TREBLE</span><span class="knob__value"></span></div>
+          <div class="knob" data-knob="balance" data-min="-100" data-max="100" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BALANCE</span><span class="knob__value"></span></div>
+        </div>
       </div>
     </div>
 
@@ -162,7 +167,14 @@
     if (pannerNode) { trebleNode.connect(pannerNode); pannerNode.connect(gainNode); }
     else trebleNode.connect(gainNode);
     gainNode.connect(audioCtx.destination);
-    applyAudio();
+    applyAudio(); applyVolume();
+  }
+  function applyVolume() {
+    var el = document.querySelector('.knob[data-knob="vol"]');
+    var v = el && el._value !== undefined ? el._value : 80;
+    var level = Math.max(0, Math.min(1, v / 100));
+    if (gainNode) gainNode.gain.value = level;
+    else audio.volume = level;
   }
   function applyAudio() {
     if (!audioCtx) return;
@@ -214,7 +226,7 @@
         moved = true;
         var d = delta * (max - min) / 160;
         el._value = Math.max(min, Math.min(max, startVal + d));
-        paintKnob(el); applyAudio();
+        paintKnob(el); if (el.getAttribute("data-knob") === "vol") applyVolume(); else { ensureAudio(); applyAudio(); }
       };
       el._endHandler = function () { clearPointer(); };
       el.addEventListener("pointermove", el._moveHandler);
@@ -225,11 +237,11 @@
       e.preventDefault();
       var step = (max - min) / 40;
       el._value = Math.max(min, Math.min(max, el._value + (e.deltaY < 0 ? step : -step)));
-      paintKnob(el); applyAudio();
+      paintKnob(el); if (el.getAttribute("data-knob") === "vol") applyVolume(); else { ensureAudio(); applyAudio(); }
     }, { passive: false });
   });
 
-  function play() { ensureAudio(); if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  function play() { if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
   function stop() { audio.pause(); audio.currentTime = 0; paint(); }
   function seek(d) { if (!isFinite(audio.duration)) return; audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + d)); paint(); }
   function paintLoop() {
@@ -294,6 +306,23 @@
   btn.addEventListener("click", unlock);
   pass.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
   try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
+  applyVolume();
+  var eqToggle = document.getElementById("eq-toggle");
+  var eqPanel = document.getElementById("eq-panel");
+  if (eqToggle && eqPanel) {
+    eqToggle.addEventListener("click", function () {
+      var open = !eqPanel.classList.contains("is-open");
+      eqToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        eqPanel.hidden = false;
+        requestAnimationFrame(function () { eqPanel.classList.add("is-open"); });
+      } else {
+        eqPanel.classList.remove("is-open");
+        setTimeout(function () { if (!eqPanel.classList.contains("is-open")) eqPanel.hidden = true; }, 260);
+      }
+    });
+  }
+
   paintLoop();
   paint();
 
