@@ -278,8 +278,8 @@
     }).then(function (r) { return r.json(); });
   }
 
-  function createOrder(product) {
-    return api("/api/paypal/create-order", { product: product.id }).then(function (d) {
+  function createOrder(product, method) {
+    return api("/api/paypal/create-order", { product: product.id, method: method || "" }).then(function (d) {
       if (!d || !d.ok || !d.orderID) throw new Error("create_order_failed: " + JSON.stringify(d));
       diag("order created: " + d.orderID + " / " + d.amount);
       return d.orderID;
@@ -346,7 +346,7 @@
         return;
       }
       var orderID;
-      createOrder(p).then(function (id) {
+      createOrder(p, "applepay").then(function (id) {
         orderID = id;
         var request = {
           countryCode: conf.countryCode || "PL",
@@ -418,7 +418,7 @@
         paymentDataCallbacks: {
           onPaymentAuthorized: function (paymentData) {
             var orderID;
-            return createOrder(p).then(function (id) {
+            return createOrder(p, "googlepay").then(function (id) {
               orderID = id;
               return paypal.Googlepay().confirmOrder({
                 orderId: orderID,
