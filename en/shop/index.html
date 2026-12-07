@@ -195,7 +195,7 @@
   }
   var walletTries = 0;
   function showWalletDiag() {
-    if (!/(?|&)diag=1/.test(location.search)) return;
+    if (!/(\?|&)diag=1/.test(location.search)) return;
     var box = document.getElementById("wallet-diag");
     if (!box) {
       box = document.createElement("pre");
