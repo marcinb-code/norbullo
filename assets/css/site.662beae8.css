@@ -990,7 +990,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-sklep .tp-num { flex: 0 0 auto; width: 14px; opacity: .55; }
 .page-sklep .tp-dur { margin-left: auto; font-variant-numeric: tabular-nums; opacity: .8; }
 .page-sklep .tp-tracks li.is-current { color: var(--ink); font-weight: 600; }
-.page-sklep .tp-note { font-size: .74rem; color: var(--ink-soft); opacity: .85; }
+.page-sklep .tp-note { margin-top: 6px; font-size: .74rem; color: var(--ink-soft); opacity: .85; }
 .page-sklep .tp-list { display: grid; gap: 2px; }
 
 @media (max-width: 420px) {
