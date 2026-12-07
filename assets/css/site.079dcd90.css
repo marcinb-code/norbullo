@@ -1000,3 +1000,16 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Apple Pay / Google Pay — dodatkowe przyciski w sklepie */
 .page-sklep .wallet-buttons { display: grid; gap: 8px; margin-top: 8px; }
 .page-sklep .wallet-buttons:empty { display: none; }
+
+/* Adres e-mail kupującego (bramka przed płatnością) */
+.page-sklep .checkout-email { max-width: 460px; margin-top: 14px; display: grid; gap: 6px; }
+.page-sklep .checkout-email label { font-size: .8rem; font-weight: 600; }
+.page-sklep .checkout-email__input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: #fff; font: inherit; color: var(--ink);
+}
+.page-sklep .checkout-email__input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.page-sklep .checkout-email__hint { margin: 0; font-size: .76rem; color: var(--ink-soft); }
+.page-sklep .checkout-email__hint.is-error { color: #b00020; font-weight: 600; }
+.page-sklep .shop-grid.is-locked .paypal-container,
+.page-sklep .shop-grid.is-locked .wallet-buttons { opacity: .45; pointer-events: none; }
