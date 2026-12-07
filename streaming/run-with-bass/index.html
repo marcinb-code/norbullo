@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.e0454a55.css">
+<link rel="stylesheet" href="/assets/css/site.9d2d5d1c.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -79,14 +79,20 @@
         <div><div class="deck__label">Rev</div><button type="button" data-act="rev" aria-label="Wstecz 10 sekund">&#9666;&#9666;</button></div>
         <div><div class="deck__label">Fwd</div><button type="button" data-act="fwd" aria-label="Do przodu 10 sekund">&#9656;&#9656;</button></div>
         <div><div class="deck__label">Prev</div><button type="button" data-act="prev" aria-label="Poprzedni utwór">&#9198;</button></div>
-        <div><div class="deck__label">Next</div><button type="button" data-act="next" aria-label="Następny utwór">&#9197;</button></div>
       </div>
       <div class="deck__row deck__row--small">
+        <div><div class="deck__label">Next</div><button type="button" data-act="next" aria-label="Następny utwór">&#9197;</button></div>
         <div><div class="deck__label">Loop</div><button type="button" id="stream-loop-all" aria-pressed="false" aria-label="Odtwarzaj wszystkie w kółko">&#8635;</button></div>
         <div><div class="deck__label">1-Repeat</div><button type="button" id="stream-loop-one" aria-pressed="false" aria-label="Powtórz jeden utwór">1&#8635;</button></div>
       </div>
       <p class="deck__time" id="stream-time">0:00 / 0:00</p>
       <div class="deck__bar" id="stream-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="deck__fill" id="stream-fill"></span></div>
+      <div class="knobs" role="group" aria-label="Regulacja dźwięku">
+        <div class="knob" data-knob="vol" data-min="0" data-max="100" data-value="80"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">VOL</span><span class="knob__value"></span></div>
+        <div class="knob" data-knob="bass" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BASS</span><span class="knob__value"></span></div>
+        <div class="knob" data-knob="treble" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">TREBLE</span><span class="knob__value"></span></div>
+        <div class="knob" data-knob="balance" data-min="-100" data-max="100" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BALANCE</span><span class="knob__value"></span></div>
+      </div>
     </div>
 
     <ol class="stream-tracks">
@@ -139,7 +145,77 @@
     tracks.forEach(function (t, idx) { t.classList.toggle("is-current", idx === current); });
     if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
   }
-  function play() { if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
+  var audioCtx = null, sourceNode = null, bassNode = null, trebleNode = null, pannerNode = null, gainNode = null;
+  function ensureAudio() {
+    if (audioCtx) { if (audioCtx.state === "suspended") audioCtx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    sourceNode = audioCtx.createMediaElementSource(audio);
+    bassNode = audioCtx.createBiquadFilter();
+    bassNode.type = "lowshelf"; bassNode.frequency.value = 200;
+    trebleNode = audioCtx.createBiquadFilter();
+    trebleNode.type = "highshelf"; trebleNode.frequency.value = 3200;
+    gainNode = audioCtx.createGain();
+    if (audioCtx.createStereoPanner) pannerNode = audioCtx.createStereoPanner();
+    sourceNode.connect(bassNode); bassNode.connect(trebleNode);
+    if (pannerNode) { trebleNode.connect(pannerNode); pannerNode.connect(gainNode); }
+    else trebleNode.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    applyAudio();
+  }
+  function applyAudio() {
+    if (!audioCtx) return;
+    var k = function (n) { var el = document.querySelector('.knob[data-knob="' + n + '"]'); return el && el._value !== undefined ? el._value : 0; };
+    gainNode.gain.value = Math.max(0, Math.min(1, k("vol") / 100));
+    if (bassNode) bassNode.gain.value = k("bass");
+    if (trebleNode) trebleNode.gain.value = k("treble");
+    if (pannerNode) pannerNode.pan.value = Math.max(-1, Math.min(1, k("balance") / 100));
+  }
+  function formatKnob(el, v) {
+    var kind = el.getAttribute("data-knob");
+    if (kind === "vol") return Math.round(v) + "%";
+    if (kind === "bass" || kind === "treble") return (v > 0 ? "+" : "") + Math.round(v) + " dB";
+    if (v < 0) return "L" + Math.abs(Math.round(v));
+    if (v > 0) return "R" + Math.round(v);
+    return "C";
+  }
+  function paintKnob(el) {
+    var min = parseFloat(el.getAttribute("data-min"));
+    var max = parseFloat(el.getAttribute("data-max"));
+    var v = el._value;
+    var pct = (v - min) / (max - min);
+    var dial = el.querySelector(".knob__dial");
+    if (dial) dial.style.transform = "rotate(" + (-135 + pct * 270) + "deg)";
+    var out = el.querySelector(".knob__value");
+    if (out) out.textContent = formatKnob(el, v);
+    el.setAttribute("aria-label", el.querySelector(".knob__label").textContent + " " + formatKnob(el, v));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".knob"), function (el) {
+    var min = parseFloat(el.getAttribute("data-min"));
+    var max = parseFloat(el.getAttribute("data-max"));
+    el._value = parseFloat(el.getAttribute("data-value"));
+    paintKnob(el);
+    el.addEventListener("pointerdown", function (e) {
+      var startY = e.clientY, startVal = el._value;
+      try { el.setPointerCapture(e.pointerId); } catch (x) {}
+      function move(ev) {
+        var d = (startY - ev.clientY) * (max - min) / 160;
+        el._value = Math.max(min, Math.min(max, startVal + d));
+        paintKnob(el); applyAudio();
+      }
+      function up() { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); }
+      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
+    });
+    el.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var step = (max - min) / 40;
+      el._value = Math.max(min, Math.min(max, el._value + (e.deltaY < 0 ? step : -step)));
+      paintKnob(el); applyAudio();
+    }, { passive: false });
+  });
+
+  function play() { ensureAudio(); if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
   function stop() { audio.pause(); audio.currentTime = 0; paint(); }
   function seek(d) { if (!isFinite(audio.duration)) return; audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + d)); paint(); }
   function paintLoop() {

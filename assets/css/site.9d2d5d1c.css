@@ -1067,3 +1067,15 @@ body.page-streaming .stream-note a { color: var(--neon); }
 }
 
 .page-streaming .stream-wrap p[hidden] { display: none !important; }
+
+.page-streaming .knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(120,100,70,.55); }
+.page-streaming .knob { display: grid; justify-items: center; gap: 3px; touch-action: none; }
+.page-streaming .knob__dial {
+  position: relative; width: 52px; height: 52px; border-radius: 50%; cursor: ns-resize;
+  background: radial-gradient(circle at 34% 28%, #fbf4e6, #c9b896 58%, #8a775d 100%);
+  border: 2px solid #8a775d; box-shadow: 0 3px 7px rgba(0,0,0,.28), inset 0 1px 1px rgba(255,255,255,.8);
+}
+.page-streaming .knob__mark { position: absolute; left: 50%; top: 5px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: #3a3125; }
+.page-streaming .knob__label { font: 700 .66rem/1 var(--font); letter-spacing: .08em; color: #3a3125; }
+.page-streaming .knob__value { font: 400 .62rem/1 var(--font); color: #6a5a46; }
+@media (max-width: 520px) { .page-streaming .knob__dial { width: 46px; height: 46px; } .page-streaming .knob__label { font-size: .6rem; } }
