@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.9798704f.css">
+<link rel="stylesheet" href="/assets/css/site.0415f7af.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -148,6 +148,7 @@
 <script src="https://www.paypal.com/sdk/js?client-id=BAA8rqN-01VbtwKSDvOQsjMuPqf2fIB9lQuBiMrfFjzl8_lODH02ziS9_BJgISccAyBqaKodIFti7V4oQc&currency=PLN&components=buttons,applepay,googlepay&disable-funding=paylater&enable-funding=payu,p24" async></script>
 <script src="https://applepay.cdn-apple.com/jsapi/1.latest/apple-pay-sdk.js" async></script>
 <script src="https://pay.google.com/gp/p/js/pay.js" async></script>
+<script src="/assets/js/qrcode.js"></script>
 <script>
 (function () {
   var products = [{"id":"runwithbass","name":"RUNwithBASS – running music","price":"30.00","container":"#paypal-runwithbass","successUrl":"/en/shop_success/?product=runwithbass&payment=paypal","cancelUrl":"/en/shop_cancel/"},{"id":"biegaj","name":"Run Naturally in Warsaw – subscription","price":"200.00","container":"#paypal-biegaj","successUrl":"/en/shop_success/?product=biegaj&payment=paypal","cancelUrl":"/en/shop_cancel/"}];
@@ -342,7 +343,50 @@
   var APPLE_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.02-2.3 1.88-3.41 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.15-2.76.83-3.48.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.79-.41 6.92 1.16 9.19.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.01.73 1.24-.02 2.03-1.13 2.79-2.25.88-1.28 1.24-2.53 1.26-2.59-.03-.01-2.42-.93-2.45-3.71zM14.7 6.03c.64-.77 1.07-1.84.95-2.9-.92.04-2.04.62-2.7 1.39-.59.69-1.11 1.79-.97 2.84 1.03.08 2.08-.52 2.72-1.33z"/></svg>';
   var GOOGLE_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 
-  function makeWalletFace(el, provider, label) {
+  function showQrModal(p) {
+    if (document.querySelector(".qr-overlay")) return;
+    var overlay = document.createElement("div");
+    overlay.className = "qr-overlay";
+    var box = document.createElement("div");
+    box.className = "qr-box";
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "qr-close";
+    close.setAttribute("aria-label", "Zamknij");
+    close.textContent = "\u00d7";
+    var title = document.createElement("h2");
+    title.textContent = "Zeskanuj kod QR telefonem";
+    var hint = document.createElement("p");
+    hint.textContent = "Apple Pay na komputerze nie jest dostępne. Otwórz sklep na telefonie i doko\u0144cz p\u0142atno\u015b\u0107.";
+    var qr = document.createElement("div");
+    qr.className = "qr-code";
+    var url = "https://www.norbullo.com/sklep/?product=" + encodeURIComponent(p.id);
+    if (typeof qrcode === "function") {
+      try {
+        var q = qrcode(0, "M");
+        q.addData(url);
+        q.make();
+        qr.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2 });
+      } catch (e) { qr.textContent = url; }
+    } else {
+      var a = document.createElement("a");
+      a.href = url; a.textContent = url;
+      qr.appendChild(a);
+    }
+    var link = document.createElement("a");
+    link.href = url; link.className = "qr-link"; link.textContent = url;
+    close.addEventListener("click", function () { document.body.removeChild(overlay); });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) document.body.removeChild(overlay); });
+    box.appendChild(close); box.appendChild(title); box.appendChild(qr); box.appendChild(hint); box.appendChild(link);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+  }
+  function desktopApplePay(p) {
+    if (window.ApplePaySession && typeof ApplePaySession.canMakePayments === "function" && ApplePaySession.canMakePayments()) return false;
+    showQrModal(p);
+    return true;
+  }
+  function makeWalletFace(el, provider, label, before) {
     el.classList.add("wallet-slot");
     try {
       provider.style.position = "absolute";
@@ -356,7 +400,7 @@
     face.className = "wallet-face";
     face.setAttribute("aria-label", label);
     face.innerHTML = (label === "Apple Pay" ? APPLE_LOGO : GOOGLE_LOGO) + "<span>" + label + "</span>";
-    face.addEventListener("click", function () { provider.click(); });
+    face.addEventListener("click", function () { if (before && before()) return; provider.click(); });
     el.appendChild(face);
   }
   function payMsg(p, text) {
@@ -426,7 +470,7 @@
     button.style.width = "100%";
     button.style.height = "44px";
     el.appendChild(button);
-    makeWalletFace(el, button, "Apple Pay");
+    makeWalletFace(el, button, "Apple Pay", function () { return desktopApplePay(p); });
 
     var conf = null;
     paypal.Applepay().config().then(function (c) {
