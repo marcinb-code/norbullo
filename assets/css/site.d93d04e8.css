@@ -1050,6 +1050,22 @@ body.page-streaming .site-foot { margin-top: auto; }
 .page-streaming .stream-tracks button small { float: right; opacity: .7; }
 .page-streaming .stream-note { font-size: .8rem; color: var(--ink-soft); }
 
+/* Tło strony streamingu — las zamiast białego tła */
+body.page-streaming {
+  background-color: #1d2a20;
+  background-image: linear-gradient(rgba(12, 24, 16, .62), rgba(12, 24, 16, .62)), url("/assets/images/tama66-forest-5038025.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #fff;
+}
+body.page-streaming .stream-wrap h1,
+body.page-streaming .stream-wrap p { color: #fff; }
+body.page-streaming .stream-gate { background: rgba(255,255,255,.92); color: var(--ink); }
+body.page-streaming .stream-note a { color: var(--neon); }
+@media (max-width: 700px) { body.page-streaming { background-attachment: scroll; } }
+
 /* Streaming — poprawki widoczności i okładka */
 .page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
 .page-streaming .stream-cover { max-width: 260px; width: 100%; height: auto; border-radius: var(--radius); justify-self: center; }
