@@ -4,3 +4,9 @@
 /koszyk/*             /sklep/  301
 /moje-konto/*         /sklep/  301
 /zamowienie/*         /sklep/  301
+
+# Streaming — stary adres na nowy
+/streaming/  /streaming/run-with-bass  301
+/streaming   /streaming/run-with-bass  301
+/en/streaming/  /en/streaming/run-with-bass  301
+/en/streaming   /en/streaming/run-with-bass  301
