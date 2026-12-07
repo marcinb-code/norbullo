@@ -157,7 +157,7 @@
     if (!emailInput) return sessionStorage.getItem("norbullo_email") || "";
     return emailInput.value.trim();
   }
-  function validEmail(v) { return /^[^@s]+@[^@s]+.[^@s]+$/.test(v); }
+  function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
   function syncEmailGate() {
     var v = buyerEmail();
     var ok = validEmail(v);
