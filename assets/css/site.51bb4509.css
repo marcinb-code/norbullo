@@ -1110,3 +1110,13 @@ body.page-streaming .stream-note a { color: var(--neon); }
 .page-streaming .eq-toggle:hover { background: rgba(255,255,255,.6); }
 .page-streaming .eq-toggle[aria-expanded="true"] { background: var(--neon); color: #1b2b1f; border-color: var(--neon); }
 .page-streaming .knobs--main { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+
+.page-streaming .deck button.eq-toggle {
+  position: absolute; right: 10px; bottom: 12px; width: 30px !important; height: 30px !important;
+  min-height: 0 !important; padding: 0; margin: 0; border-radius: 3px; box-shadow: none;
+  border: 1px solid rgba(120,100,70,.6); background: rgba(255,255,255,.35);
+  color: #3a3125; font: 700 .68rem/28px var(--font); letter-spacing: 0; text-transform: none;
+  text-align: center; cursor: pointer;
+}
+.page-streaming .deck button.eq-toggle:hover { background: rgba(255,255,255,.6); }
+.page-streaming .deck button.eq-toggle[aria-expanded="true"] { background: var(--neon); color: #1b2b1f; border-color: var(--neon); }
