@@ -1197,3 +1197,7 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
   height: 48px !important; min-height: 48px !important; max-height: 48px !important;
   box-sizing: border-box;
 }
+
+.page-sklep .wallet-buttons [data-wallet="googlepay"] > div {
+  height: 48px !important; min-height: 48px !important; display: flex !important; align-items: center !important;
+}
