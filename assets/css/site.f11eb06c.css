@@ -1095,7 +1095,7 @@ body.page-streaming .stream-note a { color: var(--neon); }
 .page-streaming .deck button:hover { filter: brightness(1.04); }
 .page-streaming .deck button:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(0,0,0,.14); }
 .page-streaming .deck button.is-on { background: linear-gradient(#8fd18f, #4c9b4c); color: #fff; border-color: #3f7a3f; }
-.page-streaming .deck__time { margin: 0; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; color: #3a3125; }
+.page-streaming .deck__time { margin: 0; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; color: #2b241c; font-weight: 600; }
 .page-streaming .deck__bar { height: 7px; border-radius: 4px; background: #9c8769; cursor: pointer; overflow: hidden; }
 .page-streaming .deck__fill { display: block; height: 100%; width: 0; background: #2b241c; border-radius: 4px; }
 @media (max-width: 520px) {
