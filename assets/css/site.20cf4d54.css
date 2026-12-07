@@ -1013,3 +1013,20 @@ button, input, textarea { font: inherit; color: inherit; }
 .page-sklep .checkout-email__hint.is-error { color: #b00020; font-weight: 600; }
 .page-sklep .shop-grid.is-locked .paypal-container,
 .page-sklep .shop-grid.is-locked .wallet-buttons { opacity: .45; pointer-events: none; }
+
+/* Streaming chroniony hasłem */
+.page-streaming .stream-wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
+.page-streaming .stream-gate { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--muted); display: grid; gap: 8px; }
+.page-streaming .stream-gate label { font-size: .8rem; font-weight: 600; }
+.page-streaming .stream-gate__row { display: flex; gap: 8px; }
+.page-streaming .stream-gate input { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+.page-streaming .stream-gate__err { margin: 0; min-height: 1em; font-size: .78rem; color: #b00020; }
+.page-streaming .stream-player { display: grid; gap: 12px; }
+.page-streaming .stream-player audio { width: 100%; }
+.page-streaming .stream-tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.page-streaming .stream-tracks button { width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font: inherit; cursor: pointer; }
+.page-streaming .stream-tracks button:hover { background: var(--muted); }
+.page-streaming .stream-tracks button.is-current { border-color: var(--ink); font-weight: 600; }
+.page-streaming .stream-tracks button span { display: inline-block; width: 28px; opacity: .6; }
+.page-streaming .stream-tracks button small { float: right; opacity: .7; }
+.page-streaming .stream-note { font-size: .8rem; color: var(--ink-soft); }
