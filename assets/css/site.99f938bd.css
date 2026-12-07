@@ -1181,3 +1181,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 @media (max-width: 520px) {
   .page-streaming .knobs--eq .knob[data-knob="vol"] .knob__label { font-size: .6rem !important; }
 }
+
+.page-streaming .deck { padding-bottom: 42px !important; }
+.page-streaming .deck button.eq-toggle { bottom: 12px !important; }
