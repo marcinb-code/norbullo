@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.0e9eb09f.css">
+<link rel="stylesheet" href="/assets/css/site.e1b6ced7.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -55,7 +55,7 @@
 <section class="stream-wrap" aria-labelledby="stream-title">
   <img class="stream-cover" src="/assets/images/album-promo.png" alt="Okładka RUNwithBASS" width="600" height="600">
   <h1 id="stream-title">Streaming RUNwithBASS</h1>
-  <p>Wpisz hasło dostępu, aby odtworzyć pełne utwory. Hasło znajdziesz w&nbsp;mailu potwierdzającym zakup.</p>
+  <p id="stream-intro">Wpisz hasło dostępu, aby odtworzyć pełne utwory. Hasło znajdziesz w&nbsp;mailu potwierdzającym zakup.</p>
 
   <div class="stream-gate" id="stream-gate">
     <label for="stream-pass">Hasło dostępu</label>
@@ -106,6 +106,7 @@
   "use strict";
   var KEY = "norbullo_stream_unlocked";
   var gate = document.getElementById("stream-gate");
+  var intro = document.getElementById("stream-intro");
   var player = document.getElementById("stream-player");
   var err = document.getElementById("stream-err");
   var pass = document.getElementById("stream-pass");
@@ -192,6 +193,7 @@
       if (d && d.ok) {
         try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
         gate.hidden = true; player.hidden = false;
+        if (intro) intro.hidden = true;
       } else {
         err.textContent = "Nieprawidłowe hasło. Sprawdź maila potwierdzającego zakup.";
       }
@@ -201,7 +203,7 @@
   }
   btn.addEventListener("click", unlock);
   pass.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
-  try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; } } catch (e) {}
+  try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
   paintLoop();
   paint();
 })();

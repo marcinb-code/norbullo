@@ -1102,3 +1102,5 @@ body.page-streaming .stream-note a { color: var(--neon); }
   .page-streaming .deck__row--small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .page-streaming .deck button { min-height: 50px; font-size: 1.3rem; }
 }
+
+.page-streaming .stream-wrap p[hidden] { display: none !important; }
