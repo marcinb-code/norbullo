@@ -1047,7 +1047,7 @@ body.page-streaming .stream-note a { color: var(--neon); }
   display: grid; gap: 10px;
 }
 .page-streaming .deck__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.page-streaming .deck__row--small { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page-streaming .deck__row--small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .page-streaming .deck__label { font: 600 .66rem/1 var(--font); letter-spacing: .09em; text-transform: uppercase; color: #6a5a46; text-align: center; margin-bottom: 4px; }
 .page-streaming .deck button {
   width: 100%; min-height: 56px; padding: 0 6px; cursor: pointer;
