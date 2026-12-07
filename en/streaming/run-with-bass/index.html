@@ -310,6 +310,15 @@
   blankLinks();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", blankLinks);
   else setTimeout(blankLinks, 0);
+  function resumeAudio() {
+    if (audioCtx && audioCtx.state === "suspended") {
+      try { audioCtx.resume().catch(function () {}); } catch (e) {}
+    }
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) resumeAudio(); });
+  window.addEventListener("pageshow", resumeAudio);
+  audio.addEventListener("play", resumeAudio);
+
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || a.target === "_blank") return;
