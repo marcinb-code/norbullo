@@ -358,7 +358,7 @@
           currencyCode: "PLN",
           merchantCapabilities: conf.merchantCapabilities || ["supports3DS"],
           supportedNetworks: conf.supportedNetworks || ["visa", "masterCard"],
-          requiredBillingContactFields: ["name"],
+          requiredBillingContactFields: ["name", "email", "postalAddress"],
           requiredShippingContactFields: [],
           total: { label: "norbullo", amount: p.price, type: "final" }
         };
