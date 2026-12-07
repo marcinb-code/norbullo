@@ -241,23 +241,33 @@
   var shop = window.__norbulloShop;
   if (!shop || !shop.products) return;
 
-  var apiBase = shop.apiBase || "https://form.norbullo.com";
+  var apiBase = shop.apiBase || "https://norbullo-form.marcinbasis.workers.dev";
   var lang = shop.lang || "pl";
-  var diagTries = 0;
   var diagBox = null;
 
   function diag(line) {
+    try { console.log("[norbullo wallet]", line); } catch (e) {}
     if (!/(\?|&)diag=1/.test(location.search)) return;
     if (!diagBox) {
       diagBox = document.createElement("pre");
       diagBox.id = "wallet-diag";
-      diagBox.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;padding:8px;background:#fff;color:#111;border:1px solid #000;font:11px/1.35 monospace;white-space:pre-wrap;";
+      diagBox.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;max-height:55vh;overflow:auto;padding:8px;background:#fff;color:#111;border:1px solid #000;font:11px/1.35 monospace;white-space:pre-wrap;";
       document.body.appendChild(diagBox);
     }
     diagBox.textContent = (diagBox.textContent ? diagBox.textContent + "\n" : "") + line;
   }
 
-  function str(v, n) { return typeof v === "string" ? v.trim().slice(0, n) : ""; }
+  function errText(e) {
+    if (!e) return "unknown";
+    if (typeof e === "string") return e;
+    var out = e.name || "Error";
+    if (e.message) out += ": " + e.message;
+    try {
+      var d = e.details || e.response || e.data;
+      if (d) out += " | " + JSON.stringify(d).slice(0, 400);
+    } catch (x) {}
+    return out;
+  }
 
   function api(path, payload) {
     return fetch(apiBase + path, {
@@ -270,14 +280,16 @@
 
   function createOrder(product) {
     return api("/api/paypal/create-order", { product: product.id }).then(function (d) {
-      if (!d || !d.ok || !d.orderID) throw new Error("create_order_failed");
+      if (!d || !d.ok || !d.orderID) throw new Error("create_order_failed: " + JSON.stringify(d));
+      diag("order created: " + d.orderID + " / " + d.amount);
       return d.orderID;
     });
   }
 
   function captureOrder(orderID) {
     return api("/api/paypal/capture-order", { orderID: orderID }).then(function (d) {
-      if (!d || !d.ok) throw new Error("capture_failed");
+      if (!d || !d.ok) throw new Error("capture_failed: " + JSON.stringify(d));
+      diag("capture ok: " + d.status + " / " + d.captureStatus);
       return d;
     });
   }
@@ -322,15 +334,22 @@
     el.appendChild(button);
 
     var conf = null;
-    paypal.Applepay().config().then(function (c) { conf = c; }).catch(function () {});
+    paypal.Applepay().config().then(function (c) {
+      conf = c;
+      diag("apple config: eligible=" + c.isEligible + " country=" + (c.countryCode || "?") + " networks=" + (c.supportedNetworks || []).join(","));
+    }).catch(function (e) { diag("apple config err: " + errText(e)); });
 
     button.addEventListener("click", function () {
-      if (!conf || !conf.isEligible || !window.ApplePaySession || !ApplePaySession.canMakePayments()) return;
+      diag("apple button clicked");
+      if (!conf || !conf.isEligible || !window.ApplePaySession || !ApplePaySession.canMakePayments()) {
+        diag("apple not eligible at click");
+        return;
+      }
       var orderID;
       createOrder(p).then(function (id) {
         orderID = id;
         var request = {
-          countryCode: "PL",
+          countryCode: conf.countryCode || "PL",
           currencyCode: "PLN",
           merchantCapabilities: conf.merchantCapabilities || ["supports3DS"],
           supportedNetworks: conf.supportedNetworks || ["visa", "masterCard"],
@@ -340,25 +359,44 @@
         };
         var session = new ApplePaySession(4, request);
         session.onvalidatemerchant = function (event) {
-          paypal.Applepay().validateMerchant({ validationUrl: event.validationURL })
-            .then(function (r) { session.completeMerchantValidation(r.merchantSession); })
-            .catch(function () { session.abort(); });
+          diag("apple validate merchant");
+          paypal.Applepay().validateMerchant({
+            validationUrl: event.validationURL,
+            displayName: "norbullo"
+          }).then(function (r) {
+            diag("apple merchant validated");
+            session.completeMerchantValidation(r.merchantSession);
+          }).catch(function (e) {
+            diag("apple validate err: " + errText(e));
+            session.abort();
+          });
+        };
+        session.onpaymentmethodselected = function () {
+          session.completePaymentMethodSelection({ newTotal: request.total });
+        };
+        session.onerror = function (e) {
+          diag("apple session error: " + JSON.stringify(e));
         };
         session.onpaymentauthorized = function (event) {
+          diag("apple payment authorized; confirming order " + orderID);
           paypal.Applepay().confirmOrder({
             orderId: orderID,
             token: event.payment.token,
             billingContact: event.payment.billingContact
-          }).then(function () { return captureOrder(orderID); })
-            .then(function (data) {
-              session.completePayment({ status: ApplePaySession.STATUS_SUCCESS });
-              finish(p, orderID, data);
-            })
-            .catch(function () { session.completePayment({ status: ApplePaySession.STATUS_FAILURE }); });
+          }).then(function (r) {
+            diag("apple confirm ok");
+            return captureOrder(orderID);
+          }).then(function (data) {
+            session.completePayment({ status: ApplePaySession.STATUS_SUCCESS });
+            finish(p, orderID, data);
+          }).catch(function (e) {
+            diag("apple confirm/capture ERR: " + errText(e));
+            session.completePayment({ status: ApplePaySession.STATUS_FAILURE });
+          });
         };
-        session.oncancel = function () {};
+        session.oncancel = function () { diag("apple cancelled"); };
         session.begin();
-      }).catch(function () {});
+      }).catch(function (e) { diag("apple create order ERR: " + errText(e)); });
     });
   }
 
@@ -391,7 +429,10 @@
                 finish(p, orderID, data);
                 return { transactionState: "SUCCESS" };
               })
-              .catch(function () { return { transactionState: "ERROR" }; });
+              .catch(function (e) {
+                diag("google confirm ERR: " + errText(e));
+                return { transactionState: "ERROR" };
+              });
           }
         }
       });
@@ -414,12 +455,12 @@
               },
               callbackIntents: ["PAYMENT_AUTHORIZATION"]
             };
-            client.loadPaymentData(request).catch(function () {});
+            client.loadPaymentData(request).catch(function (e) { diag("google load ERR: " + errText(e)); });
           }
         });
         el.appendChild(button);
-      }).catch(function () {});
-    }).catch(function () {});
+      }).catch(function (e) { diag("google ready ERR: " + errText(e)); });
+    }).catch(function (e) { diag("google config ERR: " + errText(e)); });
   }
 
   /* ---------- start ---------- */
@@ -440,10 +481,10 @@
         return;
       }
       shop.products.forEach(function (p) {
-        try { setupApple(p, window.paypal); } catch (e) { diag("apple err: " + e.message); }
-        try { setupGoogle(p, window.paypal); } catch (e) { diag("google err: " + e.message); }
+        try { setupApple(p, window.paypal); } catch (e) { diag("apple err: " + errText(e)); }
+        try { setupGoogle(p, window.paypal); } catch (e) { diag("google err: " + errText(e)); }
       });
-    }).catch(function (e) { diag("worker fetch err: " + e.message); });
+    }).catch(function (e) { diag("worker fetch err: " + errText(e)); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { waitPaypal(0); });
