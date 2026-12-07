@@ -677,9 +677,6 @@ button, input, textarea { font: inherit; color: inherit; }
   position: static;
   background: var(--ink);
 }
-.page-sklep .site-head__inner,
-.page-sklep-success .site-head__inner,
-.page-sklep-cancel .site-head__inner { padding: 8px 24px; }
 
 .page-sklep .shop-hero {
   background: var(--ink);
