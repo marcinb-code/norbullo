@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.181b7fab.css">
+<link rel="stylesheet" href="/assets/css/site.c30a07fc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -89,13 +89,13 @@
       <div class="deck__bar" id="stream-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="deck__fill" id="stream-fill"></span></div>
       <button class="eq-toggle" type="button" id="eq-toggle" aria-expanded="false" aria-controls="eq-panel">EQ</button>
       <div class="eq-panel" id="eq-panel" hidden>
+        <p class="eq-note"><b>EXPERIMENTAL</b> - MOBILE BACKGROUND PLAYBACK MAY NOT WORK WHEN THE SCREEN IS OFF</p>
         <div class="knobs knobs--eq">
 <div class="knob" data-knob="vol" data-min="0" data-max="100" data-value="80"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">VOL</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="bass" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BASS</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="treble" data-min="-12" data-max="12" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">TREBLE</span><span class="knob__value"></span></div>
           <div class="knob" data-knob="balance" data-min="-100" data-max="100" data-value="0"><div class="knob__dial"><span class="knob__mark"></span></div><span class="knob__label">BALANCE</span><span class="knob__value"></span></div>
         </div>
-        <p class="eq-note"><b>EXPERIMENTAL</b> - MOBILE BACKGROUND PLAYBACK MAY NOT WORK WHEN THE SCREEN IS OFF</p>
       </div>
     </div>
 
@@ -196,8 +196,8 @@
     var max = parseFloat(el.getAttribute("data-max"));
     var v = el._value;
     var pct = (v - min) / (max - min);
-    var dial = el.querySelector(".knob__dial");
-    if (dial) dial.style.transform = "rotate(" + (-135 + pct * 270) + "deg)";
+    var mark = el.querySelector(".knob__mark");
+    if (mark) mark.style.transform = "rotate(" + (-135 + pct * 270) + "deg)";
     var out = el.querySelector(".knob__value");
     if (out) out.textContent = formatKnob(el, v);
     el.setAttribute("aria-label", el.querySelector(".knob__label").textContent + " " + formatKnob(el, v));

@@ -1167,3 +1167,9 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
   .page-streaming .knobs--eq .knob .knob__dial { width: 58px !important; height: 58px !important; }
   .page-streaming .knobs--eq .knob .knob__mark { height: 16px !important; top: 5px !important; }
 }
+
+.page-streaming .knob__dial { transform: none !important; }
+.page-streaming .knob__mark { transform-origin: 50% 26px; }
+@media (max-width: 520px) { .page-streaming .knob__mark { transform-origin: 50% 24px; } }
+
+.page-streaming .deck button.eq-toggle { bottom: 12px !important; top: auto !important; }
