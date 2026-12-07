@@ -196,16 +196,30 @@
     var max = parseFloat(el.getAttribute("data-max"));
     el._value = parseFloat(el.getAttribute("data-value"));
     paintKnob(el);
+    function clearPointer() {
+      if (el._moveHandler) { el.removeEventListener("pointermove", el._moveHandler); el._moveHandler = null; }
+      if (el._endHandler) {
+        el.removeEventListener("pointerup", el._endHandler);
+        el.removeEventListener("pointercancel", el._endHandler);
+        el._endHandler = null;
+      }
+    }
     el.addEventListener("pointerdown", function (e) {
-      var startY = e.clientY, startVal = el._value;
+      clearPointer();
+      var startY = e.clientY, startVal = el._value, moved = false;
       try { el.setPointerCapture(e.pointerId); } catch (x) {}
-      function move(ev) {
-        var d = (startY - ev.clientY) * (max - min) / 160;
+      el._moveHandler = function (ev) {
+        var delta = startY - ev.clientY;
+        if (Math.abs(delta) < 3) return;
+        moved = true;
+        var d = delta * (max - min) / 160;
         el._value = Math.max(min, Math.min(max, startVal + d));
         paintKnob(el); applyAudio();
-      }
-      function up() { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); }
-      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
+      };
+      el._endHandler = function () { clearPointer(); };
+      el.addEventListener("pointermove", el._moveHandler);
+      el.addEventListener("pointerup", el._endHandler);
+      el.addEventListener("pointercancel", el._endHandler);
     });
     el.addEventListener("wheel", function (e) {
       e.preventDefault();
