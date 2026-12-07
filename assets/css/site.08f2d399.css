@@ -1097,3 +1097,16 @@ body.page-streaming .stream-note a { color: var(--neon); }
 .page-streaming .eq-panel { display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; transition: grid-template-rows .25s ease, opacity .25s ease, margin .25s ease, padding .25s ease; }
 .page-streaming .eq-panel > div { min-height: 0; }
 .page-streaming .eq-panel.is-open { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(120,100,70,.55); }
+
+.page-streaming .deck { position: relative; }
+.page-streaming .eq-toggle-small,
+.page-streaming .eq-toggle {
+  position: absolute; right: 10px; bottom: 12px; width: 30px; height: 30px; min-height: 0;
+  margin: 0; padding: 0; border-radius: 3px; box-shadow: none;
+  border: 1px solid rgba(120,100,70,.6); background: rgba(255,255,255,.35);
+  color: #3a3125; font: 700 .68rem/28px var(--font); letter-spacing: 0; text-transform: none;
+  text-align: center; cursor: pointer;
+}
+.page-streaming .eq-toggle:hover { background: rgba(255,255,255,.6); }
+.page-streaming .eq-toggle[aria-expanded="true"] { background: var(--neon); color: #1b2b1f; border-color: var(--neon); }
+.page-streaming .knobs--main { grid-template-columns: minmax(0, 1fr); justify-items: start; }
