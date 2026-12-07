@@ -104,7 +104,6 @@
 <script>
 (function () {
   "use strict";
-  var PASSWORD = "11f4061-3";
   var KEY = "norbullo_stream_unlocked";
   var gate = document.getElementById("stream-gate");
   var player = document.getElementById("stream-player");
@@ -181,12 +180,23 @@
     if (!loopAll || loopOne) return;
     select(current + 1, true);
   });
-  function unlock() {
-    if (pass.value.trim() === PASSWORD) {
-      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-      gate.hidden = true; player.hidden = false; err.textContent = "";
-    } else {
-      err.textContent = "Nieprawidłowe hasło. Sprawdź maila potwierdzającego zakup.";
+  async function unlock() {
+    err.textContent = "";
+    try {
+      var r = await fetch("https://norbullo-form.marcinbasis.workers.dev/api/streaming/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pass.value.trim() })
+      });
+      var d = await r.json();
+      if (d && d.ok) {
+        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+        gate.hidden = true; player.hidden = false;
+      } else {
+        err.textContent = "Nieprawidłowe hasło. Sprawdź maila potwierdzającego zakup.";
+      }
+    } catch (e) {
+      err.textContent = "Nie udało się sprawdzić hasła. Spróbuj ponownie.";
     }
   }
   btn.addEventListener("click", unlock);
