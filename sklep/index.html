@@ -143,6 +143,7 @@
 (function () {
   var products = [{"id":"runwithbass","name":"RUNwithBASS – muzyka do biegania","price":"30.00","container":"#paypal-runwithbass","successUrl":"/sklep_success/?product=runwithbass&payment=paypal","cancelUrl":"/sklep_cancel/"},{"id":"biegaj","name":"Biegaj naturalnie w Warszawie – abonament","price":"200.00","container":"#paypal-biegaj","successUrl":"/sklep_success/?product=biegaj&payment=paypal","cancelUrl":"/sklep_cancel/"}];
   var lang = "pl";
+  window.__norbulloShop = { products: products, lang: lang, apiBase: "https://form.norbullo.com" };
   var tries = 0;
   function showError(msg) {
     document.querySelectorAll(".paypal-container").forEach(function (c) {
@@ -193,40 +194,6 @@
       });
     });
   }
-  var walletTries = 0;
-  function showWalletDiag() {
-    if (!/(\?|&)diag=1/.test(location.search)) return;
-    var box = document.getElementById("wallet-diag");
-    if (!box) {
-      box = document.createElement("pre");
-      box.id = "wallet-diag";
-      box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;padding:8px;background:#fff;color:#111;border:1px solid #000;font:11px/1.35 monospace;white-space:pre-wrap;";
-      document.body.appendChild(box);
-    }
-    var appleSession = typeof window.ApplePaySession !== "undefined";
-    var canPay = false;
-    try { canPay = appleSession && ApplePaySession.canMakePayments(); } catch (e) { canPay = "err"; }
-    var appleBtn = "n/a";
-    try { appleBtn = window.paypal.Buttons({ fundingSource: window.paypal.FUNDING.APPLEPAY }).isEligible(); } catch (e) { appleBtn = "err"; }
-    var googleBtn = "n/a";
-    try { googleBtn = window.paypal.Buttons({ fundingSource: "googlepay" }).isEligible(); } catch (e) { googleBtn = "err"; }
-    box.textContent =
-      "host: " + location.host + "\n" +
-      "ApplePaySession: " + appleSession + "\n" +
-      "canMakePayments: " + canPay + "\n" +
-      "apple button isEligible: " + appleBtn + "\n" +
-      "google button isEligible: " + googleBtn + "\n" +
-      "google JS: " + !!(window.google && window.google.payments && window.google.payments.api) + "\n" +
-      "tries: " + walletTries;
-  }
-  function waitForWallets() {
-    renderWallets();
-    showWalletDiag();
-    var appleSdk = typeof window.ApplePaySession !== "undefined";
-    var googleSdk = !!(window.google && window.google.payments && window.google.payments.api);
-    if (appleSdk && googleSdk) return;
-    if (walletTries++ < 80) setTimeout(waitForWallets, 250);
-  }
   function render() {
     if (!window.paypal || !window.paypal.Buttons) {
       tries++;
@@ -258,13 +225,230 @@
         }).render(p.container);
       } catch (e) { console.error(e); showError(lang === "pl" ? "Błąd inicjalizacji PayPal." : "PayPal init error."); }
     });
-    waitForWallets();
     if (!any) setTimeout(render, 150);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
 })();
 </script>
+/* norbullo.com — natywne przyciski Apple Pay / Google Pay przez PayPal.
+   Wymaga wdrożonego Workera z&nbsp;endpointami /api/paypal/status,
+   /api/paypal/create-order i&nbsp;/api/paypal/capture-order. */
+(function () {
+  "use strict";
+
+  var shop = window.__norbulloShop;
+  if (!shop || !shop.products) return;
+
+  var apiBase = shop.apiBase || "https://form.norbullo.com";
+  var lang = shop.lang || "pl";
+  var diagTries = 0;
+  var diagBox = null;
+
+  function diag(line) {
+    if (!/(\?|&)diag=1/.test(location.search)) return;
+    if (!diagBox) {
+      diagBox = document.createElement("pre");
+      diagBox.id = "wallet-diag";
+      diagBox.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;padding:8px;background:#fff;color:#111;border:1px solid #000;font:11px/1.35 monospace;white-space:pre-wrap;";
+      document.body.appendChild(diagBox);
+    }
+    diagBox.textContent = (diagBox.textContent ? diagBox.textContent + "\n" : "") + line;
+  }
+
+  function str(v, n) { return typeof v === "string" ? v.trim().slice(0, n) : ""; }
+
+  function api(path, payload) {
+    return fetch(apiBase + path, {
+      method: payload ? "POST" : "GET",
+      headers: payload ? { "Content-Type": "application/json" } : {},
+      body: payload ? JSON.stringify(payload) : undefined,
+      credentials: "omit"
+    }).then(function (r) { return r.json(); });
+  }
+
+  function createOrder(product) {
+    return api("/api/paypal/create-order", { product: product.id }).then(function (d) {
+      if (!d || !d.ok || !d.orderID) throw new Error("create_order_failed");
+      return d.orderID;
+    });
+  }
+
+  function captureOrder(orderID) {
+    return api("/api/paypal/capture-order", { orderID: orderID }).then(function (d) {
+      if (!d || !d.ok) throw new Error("capture_failed");
+      return d;
+    });
+  }
+
+  function finish(p, orderID, data) {
+    var url = new URL(p.successUrl, location.origin);
+    url.searchParams.set("orderID", orderID);
+    url.searchParams.set("payerID", data && data.payerID ? data.payerID : "");
+    url.searchParams.set("method", "wallet");
+    location.href = url.toString();
+  }
+
+  function container(p, kind) {
+    var host = document.querySelector(p.container);
+    if (!host || !host.parentNode) return null;
+    var wrap = host.parentNode.querySelector(".wallet-buttons-" + p.id);
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "wallet-buttons wallet-buttons-" + p.id;
+      host.parentNode.insertBefore(wrap, host.nextSibling);
+    }
+    var el = wrap.querySelector('[data-wallet="' + kind + '"]');
+    if (!el) {
+      el = document.createElement("div");
+      el.setAttribute("data-wallet", kind);
+      el.style.marginTop = "8px";
+      wrap.appendChild(el);
+    }
+    return el;
+  }
+
+  /* ---------- Apple Pay ---------- */
+  function setupApple(p, paypal) {
+    var el = container(p, "applepay");
+    if (!el || el.childNodes.length) return;
+    var button = document.createElement("apple-pay-button");
+    button.setAttribute("buttonstyle", "black");
+    button.setAttribute("type", "buy");
+    button.setAttribute("locale", lang === "en" ? "en" : "pl");
+    button.style.width = "100%";
+    button.style.height = "44px";
+    el.appendChild(button);
+
+    var conf = null;
+    paypal.Applepay().config().then(function (c) { conf = c; }).catch(function () {});
+
+    button.addEventListener("click", function () {
+      if (!conf || !conf.isEligible || !window.ApplePaySession || !ApplePaySession.canMakePayments()) return;
+      var orderID;
+      createOrder(p).then(function (id) {
+        orderID = id;
+        var request = {
+          countryCode: "PL",
+          currencyCode: "PLN",
+          merchantCapabilities: conf.merchantCapabilities || ["supports3DS"],
+          supportedNetworks: conf.supportedNetworks || ["visa", "masterCard"],
+          requiredBillingContactFields: ["name"],
+          requiredShippingContactFields: [],
+          total: { label: "norbullo", amount: p.price, type: "final" }
+        };
+        var session = new ApplePaySession(4, request);
+        session.onvalidatemerchant = function (event) {
+          paypal.Applepay().validateMerchant({ validationUrl: event.validationURL })
+            .then(function (r) { session.completeMerchantValidation(r.merchantSession); })
+            .catch(function () { session.abort(); });
+        };
+        session.onpaymentauthorized = function (event) {
+          paypal.Applepay().confirmOrder({
+            orderId: orderID,
+            token: event.payment.token,
+            billingContact: event.payment.billingContact
+          }).then(function () { return captureOrder(orderID); })
+            .then(function (data) {
+              session.completePayment({ status: ApplePaySession.STATUS_SUCCESS });
+              finish(p, orderID, data);
+            })
+            .catch(function () { session.completePayment({ status: ApplePaySession.STATUS_FAILURE }); });
+        };
+        session.oncancel = function () {};
+        session.begin();
+      }).catch(function () {});
+    });
+  }
+
+  /* ---------- Google Pay ---------- */
+  function setupGoogle(p, paypal) {
+    if (!window.google || !window.google.payments || !window.google.payments.api) return;
+    var el = container(p, "googlepay");
+    if (!el || el.childNodes.length) return;
+
+    paypal.Googlepay().config().then(function (conf) {
+      if (!conf || !conf.isEligible || !conf.allowedPaymentMethods) return;
+      var ready = {
+        apiVersion: conf.apiVersion,
+        apiVersionMinor: conf.apiVersionMinor,
+        allowedPaymentMethods: conf.allowedPaymentMethods
+      };
+      var client = new google.payments.api.PaymentsClient({
+        environment: "PRODUCTION",
+        paymentDataCallbacks: {
+          onPaymentAuthorized: function (paymentData) {
+            var orderID;
+            return createOrder(p).then(function (id) {
+              orderID = id;
+              return paypal.Googlepay().confirmOrder({
+                orderId: orderID,
+                paymentMethodData: paymentData.paymentMethodData
+              });
+            }).then(function () { return captureOrder(orderID); })
+              .then(function (data) {
+                finish(p, orderID, data);
+                return { transactionState: "SUCCESS" };
+              })
+              .catch(function () { return { transactionState: "ERROR" }; });
+          }
+        }
+      });
+      client.isReadyToPay(ready).then(function (res) {
+        if (!res.result) return;
+        var button = client.createButton({
+          onClick: function () {
+            var request = {
+              apiVersion: conf.apiVersion,
+              apiVersionMinor: conf.apiVersionMinor,
+              allowedPaymentMethods: conf.allowedPaymentMethods,
+              merchantInfo: conf.merchantInfo,
+              countryCode: "PL",
+              transactionInfo: {
+                countryCode: "PL",
+                currencyCode: "PLN",
+                totalPriceStatus: "FINAL",
+                totalPrice: p.price,
+                totalPriceLabel: "norbullo"
+              },
+              callbackIntents: ["PAYMENT_AUTHORIZATION"]
+            };
+            client.loadPaymentData(request).catch(function () {});
+          }
+        });
+        el.appendChild(button);
+      }).catch(function () {});
+    }).catch(function () {});
+  }
+
+  /* ---------- start ---------- */
+  function waitPaypal(tries) {
+    if (!window.paypal || !window.paypal.Buttons || !window.paypal.Applepay || !window.paypal.Googlepay) {
+      if (tries < 100) return setTimeout(function () { waitPaypal(tries + 1); }, 150);
+      return;
+    }
+    diag("paypal SDK: gotowy");
+    diag("ApplePaySession: " + (typeof window.ApplePaySession !== "undefined"));
+    try { diag("canMakePayments: " + ApplePaySession.canMakePayments()); } catch (e) { diag("canMakePayments: err"); }
+    diag("google JS: " + !!(window.google && window.google.payments && window.google.payments.api));
+
+    api("/api/paypal/status").then(function (d) {
+      diag("worker status: " + JSON.stringify(d));
+      if (!d || !d.ok || !d.enabled) {
+        diag("Worker niegotowy — portfele nie będą pokazywane");
+        return;
+      }
+      shop.products.forEach(function (p) {
+        try { setupApple(p, window.paypal); } catch (e) { diag("apple err: " + e.message); }
+        try { setupGoogle(p, window.paypal); } catch (e) { diag("google err: " + e.message); }
+      });
+    }).catch(function (e) { diag("worker fetch err: " + e.message); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { waitPaypal(0); });
+  else waitPaypal(0);
+})();
+
 <script src="/assets/js/site.e937baf2.js" defer></script>
 </body>
 </html>
