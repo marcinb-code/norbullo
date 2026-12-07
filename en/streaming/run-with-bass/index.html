@@ -294,7 +294,7 @@
       });
       var d = await r.json();
       if (d && d.ok) {
-        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
         gate.hidden = true; player.hidden = false;
         if (intro) intro.hidden = true;
       } else {
@@ -306,7 +306,7 @@
   }
   btn.addEventListener("click", unlock);
   pass.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
-  try { if (sessionStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
+  try { if (localStorage.getItem(KEY) === "1") { gate.hidden = true; player.hidden = false; if (intro) intro.hidden = true; } } catch (e) {}
   applyVolume();
   var eqToggle = document.getElementById("eq-toggle");
   var eqPanel = document.getElementById("eq-panel");
