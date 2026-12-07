@@ -111,4 +111,87 @@
       }
     });
   });
+
+  /* --- odtwarzacz podglądu utworu (sklep) --- */
+  var fmtTime = function (sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".track-player"), function (root) {
+    var src = root.getAttribute("data-audio");
+    if (!src) return;
+    var audio = new Audio();
+    audio.preload = "metadata";
+    audio.src = src;
+
+    var btn = root.querySelector(".tp-play");
+    var bar = root.querySelector(".tp-progress");
+    var fill = root.querySelector(".tp-fill");
+    var time = root.querySelector(".tp-time");
+    var playing = false;
+    var labelPlay = root.getAttribute("data-label-play") || "Odtwórz";
+    var labelPause = root.getAttribute("data-label-pause") || "Zatrzymaj";
+
+    var paint = function () {
+      var dur = audio.duration;
+      var pct = dur && isFinite(dur) ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+      if (fill) fill.style.width = pct + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(Math.round(pct)));
+      if (time) time.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(dur || 0);
+    };
+
+    var setState = function (on) {
+      playing = on;
+      root.classList.toggle("is-playing", on);
+      if (btn) btn.setAttribute("aria-label", on ? labelPause : labelPlay);
+    };
+
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("play", function () { setState(true); });
+    audio.addEventListener("pause", function () { setState(false); });
+    audio.addEventListener("ended", function () { setState(false); audio.currentTime = 0; paint(); });
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (playing) {
+          audio.pause();
+        } else {
+          var pr = audio.play();
+          if (pr && pr.catch) {
+            pr.catch(function () {
+              if (time) time.textContent = "niedostępne";
+            });
+          }
+        }
+      });
+    }
+
+    if (bar) {
+      bar.addEventListener("click", function (e) {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+        var r = bar.getBoundingClientRect();
+        var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        audio.currentTime = ratio * audio.duration;
+        paint();
+      });
+    }
+
+    paint();
+  });
+
+  /* --- rozwijana lista utworów --- */
+  Array.prototype.forEach.call(document.querySelectorAll(".tp-list-toggle"), function (t) {
+    var id = t.getAttribute("aria-controls");
+    var list = id ? document.getElementById(id) : null;
+    if (!list) return;
+    t.addEventListener("click", function () {
+      var open = t.getAttribute("aria-expanded") === "true";
+      t.setAttribute("aria-expanded", open ? "false" : "true");
+      list.hidden = open;
+    });
+  });
+
 })();

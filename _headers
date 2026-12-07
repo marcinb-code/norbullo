@@ -18,5 +18,8 @@
 /assets/images/*
   Cache-Control: public, max-age=86400
 
+/assets/audio/*
+  Cache-Control: public, max-age=86400
+
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
