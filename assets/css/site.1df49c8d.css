@@ -1175,3 +1175,9 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .page-streaming .deck button.eq-toggle { bottom: 12px !important; top: auto !important; }
 
 .page-streaming .eq-panel[hidden] { display: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+.page-streaming .knobs--eq .knob[data-knob="vol"] .knob__label { font-size: .66rem !important; }
+.page-streaming .knobs--eq .knob[data-knob="vol"] .knob__value { font-size: .62rem !important; }
+@media (max-width: 520px) {
+  .page-streaming .knobs--eq .knob[data-knob="vol"] .knob__label { font-size: .6rem !important; }
+}
