@@ -968,7 +968,14 @@ button, input, textarea { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .page-sklep .tp-list-toggle:hover { color: var(--ink); }
-.page-sklep .tp-caret { font-size: .68rem; transition: transform .15s ease; }
+.page-sklep .tp-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform .15s ease;
+}
 .page-sklep .tp-list-toggle[aria-expanded="true"] .tp-caret { transform: rotate(180deg); }
 .page-sklep .tp-tracks {
   display: grid;
