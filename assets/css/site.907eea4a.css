@@ -1135,3 +1135,9 @@ body.page-streaming .stream-note a { color: var(--neon); }
   .page-streaming .knob[data-knob="vol"] .knob__dial { width: 68px; height: 68px; }
   .page-streaming .knob[data-knob="vol"] .knob__mark { height: 18px; top: 7px; }
 }
+
+.page-streaming .deck button.eq-toggle { top: 10px; bottom: auto; }
+body.page-streaming .eq-note {
+  color: #2b241c !important; padding-right: 44px; font-size: .64rem; line-height: 1.5;
+}
+body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
