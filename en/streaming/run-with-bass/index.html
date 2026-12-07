@@ -209,12 +209,25 @@
 
   /* Otwieraj wszystkie linki w nowych kartach — muzyka gra dalej. */
   document.documentElement.setAttribute("data-norbullo-wall-links", "1");
-  Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+  function blankLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+      var href = a.getAttribute("href") || "";
+      if (/^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+  blankLinks();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", blankLinks);
+  else setTimeout(blankLinks, 0);
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank") return;
     var href = a.getAttribute("href") || "";
     if (/^(#|mailto:|tel:|javascript:)/i.test(href)) return;
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener noreferrer");
-  });
+  }, true);
 })();
 </script>
 
