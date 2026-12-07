@@ -1120,3 +1120,18 @@ body.page-streaming .stream-note a { color: var(--neon); }
 }
 .page-streaming .deck button.eq-toggle:hover { background: rgba(255,255,255,.6); }
 .page-streaming .deck button.eq-toggle[aria-expanded="true"] { background: var(--neon); color: #1b2b1f; border-color: var(--neon); }
+
+.page-streaming .deck button.eq-toggle { z-index: 10; touch-action: manipulation; }
+.page-streaming .eq-note {
+  margin: 10px 0 0; text-align: center; font: 400 .62rem/1.5 var(--font);
+  color: #6a5a46; letter-spacing: .01em;
+}
+.page-streaming .knobs--main { justify-items: center; }
+.page-streaming .knob[data-knob="vol"] .knob__dial { width: 76px; height: 76px; }
+.page-streaming .knob[data-knob="vol"] .knob__mark { height: 20px; top: 8px; width: 4px; margin-left: -2px; }
+.page-streaming .knob[data-knob="vol"] .knob__label { font-size: .8rem; }
+.page-streaming .knob[data-knob="vol"] .knob__value { font-size: .72rem; }
+@media (max-width: 520px) {
+  .page-streaming .knob[data-knob="vol"] .knob__dial { width: 68px; height: 68px; }
+  .page-streaming .knob[data-knob="vol"] .knob__mark { height: 18px; top: 7px; }
+}
