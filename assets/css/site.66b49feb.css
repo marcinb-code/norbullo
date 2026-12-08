@@ -1299,3 +1299,4 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .faq__team p { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
 .faq__avatar { height: 56px; width: auto; border-radius: 8px; object-fit: cover; }
 .faq__team iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.faq__credit { margin: -6px 0 12px; font-size: .7rem; opacity: .75; }
