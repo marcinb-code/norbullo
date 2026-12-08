@@ -1312,3 +1312,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .page-sklep .wallet-face { background: #000 !important; }
 .page-sklep .wallet-face:hover { background: #111 !important; }
+
+.run-video { margin-top: 32px; }
+.run-video .photo-credit { margin-top: 8px; }
