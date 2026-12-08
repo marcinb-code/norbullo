@@ -1041,7 +1041,7 @@ body.page-streaming .stream-note a { color: var(--neon); }
 .page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
 
 .page-streaming .stream-cd {
-  position: relative; width: 100%; max-width: 521px; margin: 0 auto; justify-self: center;
+  position: relative; width: 100%; max-width: 380px; margin: 0 auto; justify-self: center;
   aspect-ratio: 1864 / 1240; overflow: hidden;
 }
 .page-streaming .stream-cd > *,
