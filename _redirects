@@ -11,3 +11,27 @@
 /streaming   /streaming/run-with-bass  301
 /en/streaming/  /en/streaming/run-with-bass  301
 /en/streaming   /en/streaming/run-with-bass  301
+
+# Stare strony statyczne (Mobirise) z .html → nowe adresy
+/index.html              /                     301
+/en/index.html           /en/                  301
+/norbullo.html           /norbullo             301
+/music.html              /music                301
+/press.html              /press                301
+/run.html                /run                  301
+/wehikul_czasu.html      /wehikul_czasu        301
+/en/norbullo.html        /en/norbullo          301
+/en/music.html           /en/music             301
+/en/press.html           /en/press             301
+/en/run.html             /en/run               301
+/en/a_time_machine.html  /en/a_time_machine    301
+
+# Stare adresy sklepu WooCommerce (uzupełnienie)
+/kategoria-produktu/*          /sklep/           301
+/tag-produktu/*                /sklep/           301
+/tag/*                         /sklep/           301
+/en/product/*                  /en/shop/         301
+/en/product-tag/*              /en/shop/         301
+/category/*                    /press            301
+/o-mnie/                       /norbullo         301
+/2021/04/29/wehikul-czasu/      /wehikul_czasu    301
