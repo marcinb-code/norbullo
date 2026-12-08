@@ -1,5 +1,3 @@
-# Caly stary host sklepu -> glowna domena (walidacja Apple/Google Pay dziala tylko na norbullo.com)
-https://sklep.norbullo.com/*  https://www.norbullo.com/sklep/  301
 
 # Stare adresy WooCommerce (sklep.norbullo.com) → nowy sklep
 /produkt/*            /sklep/  301
