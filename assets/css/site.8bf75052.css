@@ -1288,3 +1288,5 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .page-sklep .wallet-face svg { width: 22px; height: 22px; flex: none; }
 .page-sklep .wallet-face__pay { font-size: 1.05rem; font-weight: 500; letter-spacing: .01em; line-height: 1; }
+.page-sklep .wallet-buttons [data-wallet] .wallet-face svg { width: 22px !important; height: 22px !important; flex: none; }
+.page-sklep .wallet-buttons [data-wallet] .wallet-face .wallet-face__pay { height: auto !important; min-height: 0 !important; max-height: none !important; line-height: 1 !important; font-size: 1.05rem; font-weight: 500; letter-spacing: .01em; }
