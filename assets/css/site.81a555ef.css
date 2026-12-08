@@ -1285,3 +1285,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .page-streaming .deck button[data-act="prev"] .deck__tick { margin-right: -.1em; }
 .page-streaming .deck button[data-act="next"] .deck__tick { margin-left: -.1em; }
 .page-streaming .deck__one { font-size: .78em; line-height: 1; }
+
+.page-sklep .wallet-face svg { width: 22px; height: 22px; flex: none; }
+.page-sklep .wallet-face__pay { font-size: 1.05rem; font-weight: 500; letter-spacing: .01em; line-height: 1; }

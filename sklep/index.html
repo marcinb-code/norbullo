@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.fa1b2a5e.css">
+<link rel="stylesheet" href="/assets/css/site.81a555ef.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://www.norbullo.com/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://www.norbullo.com/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Muzyk, trener biegania naturalnego"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -355,7 +355,7 @@
     face.type = "button";
     face.className = "wallet-face";
     face.setAttribute("aria-label", label);
-    face.innerHTML = (label === "Apple Pay" ? APPLE_LOGO : GOOGLE_LOGO) + "<span>" + label + "</span>";
+    face.innerHTML = (label === "Apple Pay" ? APPLE_LOGO : GOOGLE_LOGO) + '<span class="wallet-face__pay">Pay</span>';
     face.addEventListener("click", function () {
       if (onActivate) onActivate();
       else provider.click();
