@@ -1291,3 +1291,11 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .page-sklep .wallet-buttons [data-wallet] .wallet-face svg { width: 22px !important; height: 22px !important; flex: none; }
 .page-sklep .wallet-buttons [data-wallet] .wallet-face .wallet-face__pay { height: auto !important; min-height: 0 !important; max-height: none !important; line-height: 1 !important; font-size: 1.05rem; font-weight: 500; letter-spacing: .01em; }
 .page-sklep .wallet-buttons [data-wallet] .wallet-face svg { min-height: 0 !important; max-height: none !important; }
+
+.page-sklep .wallet-buttons [data-wallet] .wallet-face .wallet-face__logo { height: 24px !important; min-height: 0 !important; max-height: none !important; width: auto !important; display: block; }
+
+.faq__team { margin: 0 0 18px; }
+.faq__team h3 { margin: 0 0 6px; }
+.faq__team p { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.faq__avatar { height: 56px; width: auto; border-radius: 8px; object-fit: cover; }
+.faq__team iframe { display: block; width: 100%; max-width: 100%; border: 0; }
