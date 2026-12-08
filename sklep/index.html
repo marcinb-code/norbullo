@@ -178,7 +178,7 @@
         ? (lang === "pl" ? "Adres e-mail jest poprawny." : "Email address is valid.")
         : (lang === "pl"
             ? "Podaj adres e-mail przed płatnością — na niego wyślemy dostęp do produktu."
-            : "Enter your email before paying — we will send the product access to this address.");
+            : "Enter your email before paying — we'll send your product access to this address.");
     });
     if (shopGrid) shopGrid.classList.toggle("is-locked", !ok);
     if (ok) { try { sessionStorage.setItem("norbullo_email", v); } catch (e) {} }

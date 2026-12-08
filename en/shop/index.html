@@ -36,7 +36,7 @@
 <header class="site-head">
   <div class="wrap site-head__inner">
     <a class="brand" href="/en/">LISTEN – FEEL – RUN!</a>
-    <span class="brand__sub">Music will take you to the forest</span>
+    <span class="brand__sub">Music takes you to the forest</span>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <span class="nav-toggle__label">Menu</span>
       <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -66,7 +66,7 @@
     </div>
     <div class="product-body">
       <span class="product-badge">Streaming + files</span>
-      <h2 class="product-title">RUNwithBASS running music (digital download)</h2>
+      <h2 class="product-title">RUNwithBASS running music (streaming + digital version)</h2>
       <div class="track-player" data-audio="/assets/audio/01-first-light-160-preview.m4a"
            data-label-play="Play a preview of track 01 FIRST LIGHT" data-label-pause="Pause preview">
         <button class="tp-play" type="button" aria-label="Play a preview of track 01 FIRST LIGHT">
@@ -92,7 +92,7 @@
         </ol>
         <p class="tp-note">1-minute preview — full track after purchase.</p>
       </div>
-      <p class="product-desc">A&nbsp;solo project by musician and ultramarathon runner Norbullo Kontrabacz, born from recording his footsteps while running. The rest of the music was composed around them so that the sound and instrument phrases complement the runners' real tempo in a&nbsp;trance. The material consists of six ten-minute tracks at a&nbsp;cadence of 160, 170 and 180 steps per minute. This lets runners build a&nbsp;soundtrack that matches their training goals.</p>
+      <p class="product-desc">A&nbsp;solo project by musician and ultramarathon runner Norbullo Kontrabacz, born from recording his footsteps as he ran. The rest of the music was composed around them so that the instruments' sounds and phrases follow the runners' true pace in a&nbsp;trance. The material is six ten-minute tracks at a&nbsp;cadence of 160, 170 and 180 steps per minute, letting runners build a&nbsp;soundtrack that matches their training goals.</p>
       <ul class="product-features">
         <li>6 tracks, 10 minutes each</li>
         <li>Cadences: 160, 170 and 180 steps/min</li>
@@ -102,7 +102,7 @@
   <div class="checkout-email">
         <label for="buyer-email">Email address for product delivery</label>
         <input id="buyer-email" class="checkout-email__input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-        <p class="checkout-email__hint" id="email-hint">Enter your email before paying — we will send the product access to this address.</p>
+        <p class="checkout-email__hint" id="email-hint">Enter your email before paying — we'll send your product access to this address.</p>
       </div>
       <div class="paypal-container" id="paypal-runwithbass">
         <div class="paypal-loading"><span class="spinner" aria-hidden="true"></span>Loading payment…</div>
@@ -117,7 +117,7 @@
     <div class="product-body">
       <span class="product-badge">Monthly subscription</span>
       <h2 class="product-title">Run Naturally in Warsaw – train as much as you want, 5x per week</h2>
-      <p class="product-desc">I&nbsp;invite everyone to regular natural running. With a&nbsp;monthly subscription you can join morning and evening runs in Łazienki Park. There are 5 sessions per week to choose from. Join as many sessions as you can and want — at a&nbsp;natural pace, in tune with your breath and with nature, in the spirit of mindful running. For beginners and intermediate runners. I&nbsp;will teach you how to run light and easy.</p>
+      <p class="product-desc">I&nbsp;invite everyone to join regular natural running sessions. A&nbsp;monthly subscription lets you join morning and evening runs in Łazienki Park, with five sessions a&nbsp;week to choose from. Join as many sessions as you can and want — at a&nbsp;natural pace, in tune with your breath and with nature, in the spirit of mindful running. For beginners and intermediate runners. I'll teach you to run light and easy.</p>
       <ul class="product-features">
         <li>5 sessions per week</li>
         <li>Łazienki Park — mornings and evenings</li>
@@ -128,7 +128,7 @@
       <div class="checkout-email">
         <label for="buyer-email-2">Email address for product delivery</label>
         <input id="buyer-email-2" class="checkout-email__input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-        <p class="checkout-email__hint" id="email-hint-2">Enter your email before paying — we will send the product access to this address.</p>
+        <p class="checkout-email__hint" id="email-hint-2">Enter your email before paying — we'll send your product access to this address.</p>
       </div>
       <div class="paypal-container" id="paypal-biegaj">
         <div class="paypal-loading"><span class="spinner" aria-hidden="true"></span>Loading payment…</div>
@@ -178,7 +178,7 @@
         ? (lang === "pl" ? "Adres e-mail jest poprawny." : "Email address is valid.")
         : (lang === "pl"
             ? "Podaj adres e-mail przed płatnością — na niego wyślemy dostęp do produktu."
-            : "Enter your email before paying — we will send the product access to this address.");
+            : "Enter your email before paying — we'll send your product access to this address.");
     });
     if (shopGrid) shopGrid.classList.toggle("is-locked", !ok);
     if (ok) { try { sessionStorage.setItem("norbullo_email", v); } catch (e) {} }
