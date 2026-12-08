@@ -1321,3 +1321,5 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .run-video__title { margin: 0; font-size: 1rem; }
 .run-video__credit { margin: 0; font-size: .8rem; }
 .run-video__frame { border-radius: 12px; overflow: hidden; }
+
+.run-video { margin-bottom: clamp(48px, 8vw, 96px); }
