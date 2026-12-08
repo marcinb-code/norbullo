@@ -1272,3 +1272,16 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .page-sklep .wallet-face { display: flex !important; align-items: center; justify-content: center; gap: 8px; }
 .page-sklep .wallet-face svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+.page-streaming .deck button[data-act="prev"],
+.page-streaming .deck button[data-act="next"],
+.page-streaming .deck button#stream-loop-one {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0;
+}
+.page-streaming .deck__tick {
+  display: block; flex: 0 0 auto; width: 2px; height: .42em;
+  background: currentColor; border-radius: 1px;
+}
+.page-streaming .deck button[data-act="prev"] .deck__tick { margin-right: -.1em; }
+.page-streaming .deck button[data-act="next"] .deck__tick { margin-left: -.1em; }
+.page-streaming .deck__one { font-size: .78em; line-height: 1; }
