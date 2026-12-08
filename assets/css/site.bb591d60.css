@@ -1041,7 +1041,7 @@ body.page-streaming .stream-note a { color: var(--neon); }
 .page-streaming .stream-gate[hidden], .page-streaming .stream-player[hidden] { display: none; }
 
 .page-streaming .stream-cd {
-  position: relative; width: 100%; max-width: 380px; margin: 0 auto; justify-self: center;
+  position: relative; width: 100%; max-width: 281px; margin: 0 auto; justify-self: center;
   aspect-ratio: 1864 / 1240; overflow: hidden;
 }
 .page-streaming .stream-cd > *,
@@ -1086,9 +1086,6 @@ body.page-streaming .stream-note a { color: var(--neon); }
   .page-streaming .stream-cd__disc,
   .page-streaming .stream-cd__shadow,
   .page-streaming .stream-cd__edge { transition-duration: .01ms; }
-}
-@media (max-width: 520px) {
-  .page-streaming .stream-cd { max-width: 100%; }
 }
 .page-streaming .deck {
   padding: 14px; border: 2px solid #8a7760; border-radius: 6px;
