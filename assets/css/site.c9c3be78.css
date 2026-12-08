@@ -1309,3 +1309,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .faq__avatar { width: 100%; height: auto; border-radius: 8px; display: block; object-fit: cover; }
 .faq__credit { margin: 6px 0 0; font-size: .7rem; opacity: .75; }
 .faq__player iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+
+.page-sklep .wallet-face { background: #000 !important; }
+.page-sklep .wallet-face:hover { background: #111 !important; }
