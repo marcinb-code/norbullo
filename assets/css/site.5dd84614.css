@@ -1315,3 +1315,9 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .run-video { margin-top: 32px; }
 .run-video .photo-credit { margin-top: 8px; }
+
+.run-video { margin-top: 0; }
+.run-video__head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; margin: 0 0 10px; }
+.run-video__title { margin: 0; font-size: 1rem; }
+.run-video__credit { margin: 0; font-size: .8rem; }
+.run-video__frame { border-radius: 12px; overflow: hidden; }
