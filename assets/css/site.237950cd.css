@@ -1332,3 +1332,5 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 
 .page-sklep .product-note { margin: 6px 0 14px; font-size: .82rem; line-height: 1.5; color: #333; }
 .bio__media { margin: 0; }
+
+.bio__media .faq__credit a { color: inherit; }
