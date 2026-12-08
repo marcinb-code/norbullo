@@ -1300,3 +1300,12 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .faq__avatar { height: 56px; width: auto; border-radius: 8px; object-fit: cover; }
 .faq__team iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 .faq__credit { margin: -6px 0 12px; font-size: .7rem; opacity: .75; }
+
+.page-sklep .wallet-buttons [data-wallet] .wallet-face .wallet-face__logo { height: 40px !important; }
+
+.faq__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+@media (max-width: 640px) { .faq__cols { grid-template-columns: 1fr; } }
+.faq__photo { margin: 0; }
+.faq__avatar { width: 100%; height: auto; border-radius: 8px; display: block; object-fit: cover; }
+.faq__credit { margin: 6px 0 0; font-size: .7rem; opacity: .75; }
+.faq__player iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
