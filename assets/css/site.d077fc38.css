@@ -1329,3 +1329,6 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 @media (max-width: 640px) { .bio__inner--photo { grid-template-columns: 1fr; gap: 20px; } }
 
 .bio { padding-bottom: 72px; }
+
+.page-sklep .product-note { margin: 6px 0 14px; font-size: .82rem; line-height: 1.5; color: #333; }
+.bio__media { margin: 0; }
