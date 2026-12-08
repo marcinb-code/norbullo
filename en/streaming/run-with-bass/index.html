@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/inter-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/css/site.9798704f.css">
+<link rel="stylesheet" href="/assets/css/site.f7023b04.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"norbullo","alternateName":"LISTEN – FEEL – RUN!","url":"https://norbullo.com/en/","inLanguage":["pl","en"],"author":{"@type":"Person","name":"Norbullo Kontrabacz","url":"https://norbullo.com/en/","sameAs":["https://www.facebook.com/biegowo"],"jobTitle":"Musician, natural running coach"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5QMJ2F52R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-S5QMJ2F52R");</script>
@@ -53,7 +53,19 @@
 
 <main id="tresc">
 <section class="stream-wrap" aria-labelledby="stream-title">
-  <img class="stream-cover" src="/assets/images/album-promo.png" alt="RUNwithBASS album cover" width="600" height="600">
+  <div class="stream-cd" id="stream-cd" role="group" aria-label="RUNwithBASS cover with sliding disc">
+    <img class="stream-cd__bg" src="/assets/images/cd-scene.jpg" alt="" width="1864" height="1240" decoding="async">
+    <div class="stream-cd__clip">
+      <div class="stream-cd__disc">
+        <div class="stream-cd__shadow"></div>
+        <img class="stream-cd__face" id="cd-disc" src="/assets/images/cd-disc.webp" alt="" width="850" height="850" decoding="async">
+        <div class="stream-cd__foil"></div>
+        <div class="stream-cd__hole"></div>
+      </div>
+      <div class="stream-cd__edge"></div>
+    </div>
+    <img class="stream-cd__sleeve" src="/assets/images/cd-sleeve.jpg" alt="RUNwithBASS album cover" width="930" height="900" decoding="async">
+  </div>
   <h1 id="stream-title">RUNwithBASS Streaming</h1>
   <p id="stream-intro">Enter the access password to play the full tracks. You will find it in your purchase confirmation email.</p>
 
@@ -129,6 +141,37 @@
   var current = 0;
   var loopAll = false;
   var loopOne = false;
+  
+  var cdRoot = document.getElementById("stream-cd");
+  var cdDisc = document.getElementById("cd-disc");
+  var cdSpin = false, cdAngle = 0, cdLast = 0, cdRAF = 0;
+  function cdFrame(now) {
+    if (!cdLast) cdLast = now;
+    var dt = Math.min(0.05, (now - cdLast) / 1000);
+    cdLast = now;
+    if (cdSpin && cdDisc) {
+      cdAngle = (cdAngle + 45 * dt) % 360;
+      cdDisc.style.transform = "rotate(" + cdAngle + "deg)";
+    }
+    cdRAF = cdSpin ? requestAnimationFrame(cdFrame) : 0;
+  }
+  function cdStart() {
+    if (!cdRoot) return;
+    cdRoot.classList.add("is-out");
+    if (cdSpin) return;
+    cdSpin = true;
+    cdLast = 0;
+    cdRAF = requestAnimationFrame(cdFrame);
+  }
+  function cdPause() {
+    if (audio && !audio.paused) return;
+    cdSpin = false;
+    if (cdRAF) { cancelAnimationFrame(cdRAF); cdRAF = 0; }
+  }
+  function cdStop() {
+    cdPause();
+    if (cdRoot) cdRoot.classList.remove("is-out");
+  }
 
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) return "0:00";
@@ -251,7 +294,7 @@
   });
 
   function play() { if (!audio.src) select(0, true); else { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } }
-  function stop() { audio.pause(); audio.currentTime = 0; paint(); }
+  function stop() { audio.pause(); audio.currentTime = 0; paint(); cdStop(); }
   function seek(d) { if (!isFinite(audio.duration)) return; audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + d)); paint(); }
   function paintLoop() {
     var a = document.getElementById("stream-loop-all");
@@ -290,10 +333,11 @@
     audio.addEventListener("timeupdate", paint);
     audio.addEventListener("loadedmetadata", paint);
     audio.addEventListener("ended", function () {
-      if (!loopAll || loopOne) return;
+      if (!loopAll || loopOne) { cdPause(); return; }
       select(current + 1, true);
     });
-    audio.addEventListener("play", resumeAudio);
+    audio.addEventListener("play", function () { resumeAudio(); cdStart(); });
+    audio.addEventListener("pause", cdPause);
   }
   bindAudioEvents();
   async function unlock() {
