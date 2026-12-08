@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://norbullo.com/sitemap.xml
+Sitemap: https://www.norbullo.com/sitemap.xml
