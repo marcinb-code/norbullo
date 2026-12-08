@@ -1323,3 +1323,7 @@ body.page-streaming .eq-note b { color: #2b241c !important; font-weight: 700; }
 .run-video__frame { border-radius: 12px; overflow: hidden; }
 
 .run-video { margin-bottom: clamp(48px, 8vw, 96px); }
+
+.bio__inner--photo { max-width: 980px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.bio__photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; display: block; }
+@media (max-width: 640px) { .bio__inner--photo { grid-template-columns: 1fr; gap: 20px; } }
